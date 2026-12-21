@@ -10,7 +10,7 @@ extern "C" {
 
 #define CG50_LCD_WIDTH 384
 #define CG50_LCD_HEIGHT 216
-#define CG50_RGBA_BYTES (384 * 216 * 4)
+#define CG50_RGBA_BYTES 331776
 
 typedef struct Cg50Machine Cg50Machine;
 
