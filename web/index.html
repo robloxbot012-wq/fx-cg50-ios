@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0c0e12">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./src/styles.css">
+  <title>fx-CG50</title>
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <section id="left-rail" class="thumb-rail" aria-label="Navigation Controls"></section>
+
+      <div id="calculator">
+        <div id="lcd-column">
+          <div class="bezel-brand">
+            <button id="btn-casio-menu" class="brand-casio" type="button" title="Options, ROMs & Save States" aria-label="Calculator Options">CASIO</button>
+            <span class="brand-prizm"><span class="prizm-bar"></span>fx-CG50</span>
+          </div>
+          <div class="lcd-well">
+            <canvas id="cg50-lcd" width="384" height="216"></canvas>
+          </div>
+          <div id="fn-strip" class="fn-row" role="group" aria-label="Function Keys"></div>
+        </div>
+
+        <section id="keypad" aria-label="Calculator Keypad"></section>
+      </div>
+
+      <section id="right-rail" class="thumb-rail" aria-label="Action Controls"></section>
+    </main>
+
+    <dialog id="options-sheet" class="sheet" aria-labelledby="options-sheet-title">
+      <div class="sheet-header">
+        <h2 id="options-sheet-title">fx-CG50 Options</h2>
+        <button id="options-close" class="sheet-close" type="button">Done</button>
+      </div>
+      <div class="sheet-list">
+        <button id="btn-rom" class="row-btn primary sheet-full" type="button">ROM Manager (fx-CG50 OS)</button>
+        <button id="btn-states" class="row-btn sheet-full" type="button">Save States</button>
+        <button id="btn-sound" class="row-btn sheet-full" type="button" aria-pressed="true">Key Click Sound: On</button>
+        <button id="btn-reset" class="row-btn danger sheet-full" type="button">Reset Calculator</button>
+      </div>
+    </dialog>
+
+    <dialog id="rom-sheet" class="sheet" aria-labelledby="rom-sheet-title">
+      <div class="sheet-header">
+        <h2 id="rom-sheet-title">ROM Manager</h2>
+        <button id="rom-close" class="sheet-close" type="button">Done</button>
+      </div>
+      <p class="sheet-note">100% offline local storage. Use the built-in fx-CG50 OS or import your own 16 MiB / 32 MiB flash dump.</p>
+      <label class="file-picker">
+        <span>Import Flash Dump (.bin / .rom)</span>
+        <input type="file" id="rom-input" accept=".bin,.rom,application/octet-stream">
+      </label>
+      <div id="rom-error" class="sheet-error" role="alert" hidden></div>
+      <div id="rom-list" class="sheet-list"></div>
+    </dialog>
+
+    <dialog id="states-sheet" class="sheet" aria-labelledby="states-sheet-title">
+      <div class="sheet-header">
+        <h2 id="states-sheet-title">Save States</h2>
+        <button id="states-close" class="sheet-close" type="button">Done</button>
+      </div>
+      <p id="auto-resume-status" class="sheet-note">Auto-Resume saves automatically when you switch apps.</p>
+      <div id="states-error" class="sheet-error" role="alert" hidden></div>
+      <div id="states-list" class="sheet-list"></div>
+    </dialog>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

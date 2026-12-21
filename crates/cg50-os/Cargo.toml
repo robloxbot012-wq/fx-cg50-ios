@@ -1,0 +1,11 @@
+[package]
+name = "cg50-os"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sh7305-core = { path = "../sh7305-core" }
+crc32fast = "1.4"
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+sha2 = "0.10"

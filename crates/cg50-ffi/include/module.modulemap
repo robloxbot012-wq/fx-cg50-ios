@@ -1,0 +1,4 @@
+module Cg50Core {
+    header "cg50_ffi.h"
+    export *
+}

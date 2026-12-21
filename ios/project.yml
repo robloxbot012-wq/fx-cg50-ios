@@ -1,0 +1,25 @@
+name: FxCG50
+options:
+  bundleIdPrefix: com.fx-cg50
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  FxCG50:
+    type: application
+    platform: iOS
+    sources:
+      - path: FxCG50
+      - path: ../shared/keypad-layout.json
+        buildPhase: resources
+    dependencies:
+      - framework: Frameworks/Cg50Core.xcframework
+        embed: false
+    settings:
+      base:
+        INFOPLIST_FILE: FxCG50/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.fx-cg50.app
+        TARGETED_DEVICE_FAMILY: "1,2"

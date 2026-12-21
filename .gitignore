@@ -1,0 +1,14 @@
+/target
+Cargo.lock
+web/dist
+*.bin
+*.rom
+*.cg50s
+*.ovl
+*.png
+*.ipa
+ios/*.xcodeproj
+ios/Frameworks
+graphify-out
+.DS_Store
+Thumbs.db

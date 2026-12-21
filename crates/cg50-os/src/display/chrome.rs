@@ -1,0 +1,126 @@
+use super::canvas::Canvas;
+use super::palette::*;
+
+pub const STATUS_H: i32 = 24;
+pub const SOFTKEY_Y: i32 = 192;
+pub const SOFTKEY_H: i32 = 24;
+pub const BODY_Y: i32 = STATUS_H;
+pub const BODY_H: i32 = SOFTKEY_Y - STATUS_H;
+
+#[derive(Debug, Clone)]
+pub struct StatusBarState {
+    pub shift: bool,
+    pub alpha: bool,
+    pub alpha_lock: bool,
+    pub math_io: bool,
+    pub angle: AngleUnit,
+    pub display_label: String,
+    pub complex: bool,
+    pub title: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SoftKeyStyle {
+    Action,
+    Folder,
+    Selected,
+    Disabled,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct SoftKey {
+    pub label: &'static str,
+    pub style: SoftKeyStyle,
+}
+
+impl SoftKey {
+    pub const fn action(label: &'static str) -> Option<Self> {
+        Some(Self { label, style: SoftKeyStyle::Action })
+    }
+    pub const fn folder(label: &'static str) -> Option<Self> {
+        Some(Self { label, style: SoftKeyStyle::Folder })
+    }
+    pub const fn selected(label: &'static str) -> Option<Self> {
+        Some(Self { label, style: SoftKeyStyle::Selected })
+    }
+}
+
+pub fn draw_status_bar(c: &mut Canvas, st: &StatusBarState) {
+    c.fill_vgradient(0, 0, 384, STATUS_H - 1, STATUS_TOP, STATUS_BOT);
+    c.fill_rect(0, STATUS_H - 1, 384, 1, STATUS_BORDER);
+
+    // Authentic Casio battery glyph at x=6..24, y=6..17
+    c.stroke_rect(6, 7, 16, 10, BLACK);
+    c.fill_rect(22, 10, 2, 4, BLACK);
+    c.fill_rect(8, 9, 12, 6, CASIO_GREEN);
+
+    let mut x = 30;
+    if st.shift {
+        c.fill_rect(x, 4, 16, 15, SHIFT_YELLOW);
+        c.stroke_rect(x, 4, 16, 15, BLACK);
+        c.draw_text(x + 5, 7, "S", BLACK, 1);
+        x += 20;
+    }
+    if st.alpha || st.alpha_lock {
+        let w = if st.alpha_lock { 24 } else { 16 };
+        c.fill_rect(x, 4, w, 15, ALPHA_RED);
+        c.stroke_rect(x, 4, w, 15, BLACK);
+        c.draw_text(x + 4, 7, if st.alpha_lock { "AL" } else { "A" }, WHITE, 1);
+        x += w + 4;
+    }
+
+    let io_tag = if st.math_io { "Math" } else { "Line" };
+    c.draw_text(x, 7, io_tag, CASIO_BLUE_DARK, 1);
+    x += Canvas::measure_text(io_tag, 1) + 7;
+
+    let ang = st.angle.label();
+    c.draw_text(x, 7, ang, BLACK, 1);
+    x += Canvas::measure_text(ang, 1) + 7;
+
+    c.draw_text(x, 7, &st.display_label, INK_MUTED, 1);
+    x += Canvas::measure_text(&st.display_label, 1) + 7;
+
+    let cplx = if st.complex { "a+bi" } else { "Real" };
+    c.draw_text(x, 7, cplx, INK_MUTED, 1);
+
+    if !st.title.is_empty() {
+        c.draw_text_right(378, 7, &st.title, CASIO_BLUE_DARK, 1);
+    }
+}
+
+pub fn draw_softkey_bar(c: &mut Canvas, keys: &[Option<SoftKey>; 6]) {
+    c.fill_rect(0, SOFTKEY_Y, 384, SOFTKEY_H, WHITE);
+    c.fill_rect(0, SOFTKEY_Y, 384, 1, SOFTKEY_BORDER);
+    for (i, slot) in keys.iter().enumerate() {
+        let x = (i as i32) * 64 + 1;
+        let w = 62;
+        let y = SOFTKEY_Y + 2;
+        let h = SOFTKEY_H - 3;
+        let Some(sk) = slot else { continue };
+        match sk.style {
+            SoftKeyStyle::Action => {
+                c.fill_vgradient(x, y, w, h, SOFTKEY_TOP, SOFTKEY_BOT);
+                c.stroke_rect(x, y, w, h, SOFTKEY_BORDER);
+                c.draw_text_centered(x + w / 2, y + 6, sk.label, BLACK, 1);
+            }
+            SoftKeyStyle::Folder => {
+                c.fill_vgradient(x, y, w, h, SOFTKEY_TOP, SOFTKEY_BOT);
+                c.stroke_rect(x, y, w, h, SOFTKEY_BORDER);
+                c.fill_rect(x + w - 7, y, 7, 6, WHITE);
+                c.fill_rect(x + w - 7, y + 5, 7, 1, SOFTKEY_BORDER);
+                c.fill_rect(x + w - 7, y, 1, 6, SOFTKEY_BORDER);
+                c.draw_text_centered(x + w / 2 - 2, y + 6, sk.label, CASIO_BLUE_DARK, 1);
+            }
+            SoftKeyStyle::Selected => {
+                c.fill_vgradient(x, y, w, h, CASIO_BLUE, SOFTKEY_DARK);
+                c.stroke_rect(x, y, w, h, BLACK);
+                c.draw_text_centered(x + w / 2, y + 6, sk.label, WHITE, 1);
+            }
+            SoftKeyStyle::Disabled => {
+                c.fill_rect(x, y, w, h, ROW_ALT);
+                c.stroke_rect(x, y, w, h, GRID_LIGHT);
+                c.draw_text_centered(x + w / 2, y + 6, sk.label, INK_MUTED, 1);
+            }
+        }
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "model": "Casio fx-CG50",
+  "matrixFormula": "basicKeycode = (col + 1) * 10 + row; kiudataWord = row >> 1; kiudataBit = col + 8 * (row & 1)",
+  "keys": [
+    { "id": 0,  "name": "F1",     "row": 9, "col": 6, "basicKeycode": 79, "label": "F1",    "shiftLegend": "TRACE",   "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 0, "kbd": "F1" },
+    { "id": 1,  "name": "F2",     "row": 9, "col": 5, "basicKeycode": 69, "label": "F2",    "shiftLegend": "ZOOM",    "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 1, "kbd": "F2" },
+    { "id": 2,  "name": "F3",     "row": 9, "col": 4, "basicKeycode": 59, "label": "F3",    "shiftLegend": "V-WIN",   "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 2, "kbd": "F3" },
+    { "id": 3,  "name": "F4",     "row": 9, "col": 3, "basicKeycode": 49, "label": "F4",    "shiftLegend": "SKETCH",  "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 3, "kbd": "F4" },
+    { "id": 4,  "name": "F5",     "row": 9, "col": 2, "basicKeycode": 39, "label": "F5",    "shiftLegend": "G-SLV",   "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 4, "kbd": "F5" },
+    { "id": 5,  "name": "F6",     "row": 9, "col": 1, "basicKeycode": 29, "label": "F6",    "shiftLegend": "G↔T",     "alphaLegend": "",      "style": "fn",    "section": "fn",      "gridRow": 0, "gridCol": 5, "kbd": "F6" },
+
+    { "id": 6,  "name": "SHIFT",  "row": 8, "col": 6, "basicKeycode": 78, "label": "SHIFT", "shiftLegend": "",        "alphaLegend": "",      "style": "shift", "section": "control", "gridRow": 0, "gridCol": 0, "kbd": "ShiftLeft" },
+    { "id": 7,  "name": "OPTN",   "row": 8, "col": 5, "basicKeycode": 68, "label": "OPTN",  "shiftLegend": "",        "alphaLegend": "",      "style": "ctrl",  "section": "control", "gridRow": 0, "gridCol": 1, "kbd": "KeyO" },
+    { "id": 8,  "name": "VARS",   "row": 8, "col": 4, "basicKeycode": 58, "label": "VARS",  "shiftLegend": "PRGM",    "alphaLegend": "",      "style": "ctrl",  "section": "control", "gridRow": 0, "gridCol": 2, "kbd": "KeyV" },
+    { "id": 9,  "name": "MENU",   "row": 8, "col": 3, "basicKeycode": 48, "label": "MENU",  "shiftLegend": "SET UP",  "alphaLegend": "",      "style": "menu",  "section": "control", "gridRow": 0, "gridCol": 3, "kbd": "Tab" },
+    { "id": 10, "name": "LEFT",   "row": 8, "col": 2, "basicKeycode": 38, "label": "◀",     "shiftLegend": "",        "alphaLegend": "",      "style": "dpad",  "section": "dpad",    "gridRow": 1, "gridCol": 0, "kbd": "ArrowLeft" },
+    { "id": 11, "name": "UP",     "row": 8, "col": 1, "basicKeycode": 28, "label": "▲",     "shiftLegend": "",        "alphaLegend": "",      "style": "dpad",  "section": "dpad",    "gridRow": 0, "gridCol": 1, "kbd": "ArrowUp" },
+
+    { "id": 12, "name": "ALPHA",  "row": 7, "col": 6, "basicKeycode": 77, "label": "ALPHA", "shiftLegend": "A-LOCK",  "alphaLegend": "",      "style": "alpha", "section": "control", "gridRow": 1, "gridCol": 0, "kbd": "AltLeft" },
+    { "id": 13, "name": "SQUARE", "row": 7, "col": 5, "basicKeycode": 67, "label": "x²",    "shiftLegend": "√",       "alphaLegend": "r",     "style": "sci",   "section": "control", "gridRow": 1, "gridCol": 1, "kbd": "KeyQ" },
+    { "id": 14, "name": "POWER",  "row": 7, "col": 4, "basicKeycode": 57, "label": "^",     "shiftLegend": "ˣ√",      "alphaLegend": "θ",     "style": "sci",   "section": "control", "gridRow": 1, "gridCol": 2, "kbd": "Caret" },
+    { "id": 15, "name": "EXIT",   "row": 7, "col": 3, "basicKeycode": 47, "label": "EXIT",  "shiftLegend": "QUIT",    "alphaLegend": "",      "style": "ctrl",  "section": "control", "gridRow": 1, "gridCol": 3, "kbd": "Escape" },
+    { "id": 16, "name": "DOWN",   "row": 7, "col": 2, "basicKeycode": 37, "label": "▼",     "shiftLegend": "",        "alphaLegend": "",      "style": "dpad",  "section": "dpad",    "gridRow": 2, "gridCol": 1, "kbd": "ArrowDown" },
+    { "id": 17, "name": "RIGHT",  "row": 7, "col": 1, "basicKeycode": 27, "label": "▶",     "shiftLegend": "",        "alphaLegend": "",      "style": "dpad",  "section": "dpad",    "gridRow": 1, "gridCol": 2, "kbd": "ArrowRight" },
+
+    { "id": 18, "name": "XOT",    "row": 6, "col": 6, "basicKeycode": 76, "label": "X,θ,T", "shiftLegend": "",        "alphaLegend": "A",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 0, "kbd": "KeyX" },
+    { "id": 19, "name": "LOG",    "row": 6, "col": 5, "basicKeycode": 66, "label": "log",   "shiftLegend": "10ˣ",     "alphaLegend": "B",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 1, "kbd": "KeyL" },
+    { "id": 20, "name": "LN",     "row": 6, "col": 4, "basicKeycode": 56, "label": "ln",    "shiftLegend": "eˣ",      "alphaLegend": "C",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 2, "kbd": "KeyN" },
+    { "id": 21, "name": "SIN",    "row": 6, "col": 3, "basicKeycode": 46, "label": "sin",   "shiftLegend": "sin⁻¹",   "alphaLegend": "D",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 3, "kbd": "KeyS" },
+    { "id": 22, "name": "COS",    "row": 6, "col": 2, "basicKeycode": 36, "label": "cos",   "shiftLegend": "cos⁻¹",   "alphaLegend": "E",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 4, "kbd": "KeyC" },
+    { "id": 23, "name": "TAN",    "row": 6, "col": 1, "basicKeycode": 26, "label": "tan",   "shiftLegend": "tan⁻¹",   "alphaLegend": "F",     "style": "sci",   "section": "sci",     "gridRow": 0, "gridCol": 5, "kbd": "KeyT" },
+
+    { "id": 24, "name": "FRAC",   "row": 5, "col": 6, "basicKeycode": 75, "label": "a b/c", "shiftLegend": "d/c",     "alphaLegend": "G",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 0, "kbd": "KeyF" },
+    { "id": 25, "name": "SD",     "row": 5, "col": 5, "basicKeycode": 65, "label": "S↔D",   "shiftLegend": "",        "alphaLegend": "H",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 1, "kbd": "KeyD" },
+    { "id": 26, "name": "LPAREN", "row": 5, "col": 4, "basicKeycode": 55, "label": "(",     "shiftLegend": "∛",       "alphaLegend": "I",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 2, "kbd": "BracketLeft" },
+    { "id": 27, "name": "RPAREN", "row": 5, "col": 3, "basicKeycode": 45, "label": ")",     "shiftLegend": "x⁻¹",     "alphaLegend": "J",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 3, "kbd": "BracketRight" },
+    { "id": 28, "name": "COMMA",  "row": 5, "col": 2, "basicKeycode": 35, "label": ",",     "shiftLegend": "",        "alphaLegend": "K",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 4, "kbd": "Comma" },
+    { "id": 29, "name": "ARROW",  "row": 5, "col": 1, "basicKeycode": 25, "label": "→",     "shiftLegend": "",        "alphaLegend": "L",     "style": "sci",   "section": "sci",     "gridRow": 1, "gridCol": 5, "kbd": "KeyA" },
+
+    { "id": 30, "name": "KEY_7",  "row": 4, "col": 6, "basicKeycode": 74, "label": "7",     "shiftLegend": "CAPTURE", "alphaLegend": "M",     "style": "num",   "section": "num",     "gridRow": 0, "gridCol": 0, "kbd": "Digit7" },
+    { "id": 31, "name": "KEY_8",  "row": 4, "col": 5, "basicKeycode": 64, "label": "8",     "shiftLegend": "CLIP",    "alphaLegend": "N",     "style": "num",   "section": "num",     "gridRow": 0, "gridCol": 1, "kbd": "Digit8" },
+    { "id": 32, "name": "KEY_9",  "row": 4, "col": 4, "basicKeycode": 54, "label": "9",     "shiftLegend": "PASTE",   "alphaLegend": "O",     "style": "num",   "section": "num",     "gridRow": 0, "gridCol": 2, "kbd": "Digit9" },
+    { "id": 33, "name": "DEL",    "row": 4, "col": 3, "basicKeycode": 44, "label": "DEL",   "shiftLegend": "INS",     "alphaLegend": "",      "style": "del",   "section": "num",     "gridRow": 0, "gridCol": 3, "kbd": "Backspace" },
+    { "id": 34, "name": "AC_ON",  "row": 0, "col": 0, "basicKeycode": 10, "label": "AC/ON", "shiftLegend": "OFF",     "alphaLegend": "",      "style": "ac",    "section": "num",     "gridRow": 0, "gridCol": 4, "kbd": "Delete" },
+
+    { "id": 35, "name": "KEY_4",  "row": 3, "col": 6, "basicKeycode": 73, "label": "4",     "shiftLegend": "CATALOG", "alphaLegend": "P",     "style": "num",   "section": "num",     "gridRow": 1, "gridCol": 0, "kbd": "Digit4" },
+    { "id": 36, "name": "KEY_5",  "row": 3, "col": 5, "basicKeycode": 63, "label": "5",     "shiftLegend": "FORMAT",  "alphaLegend": "Q",     "style": "num",   "section": "num",     "gridRow": 1, "gridCol": 1, "kbd": "Digit5" },
+    { "id": 37, "name": "KEY_6",  "row": 3, "col": 4, "basicKeycode": 53, "label": "6",     "shiftLegend": "",        "alphaLegend": "R",     "style": "num",   "section": "num",     "gridRow": 1, "gridCol": 2, "kbd": "Digit6" },
+    { "id": 38, "name": "MUL",    "row": 3, "col": 3, "basicKeycode": 43, "label": "×",     "shiftLegend": "{",       "alphaLegend": "S",     "style": "op",    "section": "num",     "gridRow": 1, "gridCol": 3, "kbd": "NumpadMultiply" },
+    { "id": 39, "name": "DIV",    "row": 3, "col": 2, "basicKeycode": 33, "label": "÷",     "shiftLegend": "}",       "alphaLegend": "T",     "style": "op",    "section": "num",     "gridRow": 1, "gridCol": 4, "kbd": "Slash" },
+
+    { "id": 40, "name": "KEY_1",  "row": 2, "col": 6, "basicKeycode": 72, "label": "1",     "shiftLegend": "List",    "alphaLegend": "U",     "style": "num",   "section": "num",     "gridRow": 2, "gridCol": 0, "kbd": "Digit1" },
+    { "id": 41, "name": "KEY_2",  "row": 2, "col": 5, "basicKeycode": 62, "label": "2",     "shiftLegend": "Mat/Vct", "alphaLegend": "V",     "style": "num",   "section": "num",     "gridRow": 2, "gridCol": 1, "kbd": "Digit2" },
+    { "id": 42, "name": "KEY_3",  "row": 2, "col": 4, "basicKeycode": 52, "label": "3",     "shiftLegend": "",        "alphaLegend": "W",     "style": "num",   "section": "num",     "gridRow": 2, "gridCol": 2, "kbd": "Digit3" },
+    { "id": 43, "name": "ADD",    "row": 2, "col": 3, "basicKeycode": 42, "label": "+",     "shiftLegend": "[",       "alphaLegend": "X",     "style": "op",    "section": "num",     "gridRow": 2, "gridCol": 3, "kbd": "Equal" },
+    { "id": 44, "name": "SUB",    "row": 2, "col": 2, "basicKeycode": 32, "label": "−",     "shiftLegend": "]",       "alphaLegend": "Y",     "style": "op",    "section": "num",     "gridRow": 2, "gridCol": 4, "kbd": "Minus" },
+
+    { "id": 45, "name": "KEY_0",  "row": 1, "col": 6, "basicKeycode": 71, "label": "0",     "shiftLegend": "i",       "alphaLegend": "Z",     "style": "num",   "section": "num",     "gridRow": 3, "gridCol": 0, "kbd": "Digit0" },
+    { "id": 46, "name": "DOT",    "row": 1, "col": 5, "basicKeycode": 61, "label": ".",     "shiftLegend": "=",       "alphaLegend": "SPACE", "style": "num",   "section": "num",     "gridRow": 3, "gridCol": 1, "kbd": "Period" },
+    { "id": 47, "name": "EXP",    "row": 1, "col": 4, "basicKeycode": 51, "label": "×10ˣ",  "shiftLegend": "π",       "alphaLegend": "\"",    "style": "num",   "section": "num",     "gridRow": 3, "gridCol": 2, "kbd": "KeyE" },
+    { "id": 48, "name": "NEG",    "row": 1, "col": 3, "basicKeycode": 41, "label": "(-)",   "shiftLegend": "Ans",     "alphaLegend": "",      "style": "num",   "section": "num",     "gridRow": 3, "gridCol": 3, "kbd": "Backquote" },
+    { "id": 49, "name": "EXE",    "row": 1, "col": 2, "basicKeycode": 31, "label": "EXE",   "shiftLegend": "↵",       "alphaLegend": "",      "style": "exe",   "section": "num",     "gridRow": 3, "gridCol": 4, "kbd": "Enter" }
+  ]
+}

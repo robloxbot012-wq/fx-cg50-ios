@@ -1,0 +1,12 @@
+[package]
+name = "cg50-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sh7305-core = { path = "../sh7305-core" }
+sh7305-selftest-rom = { path = "../sh7305-selftest-rom" }
+cg50-os = { path = "../cg50-os" }
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+crc32fast = "1.4"
+sha2 = "0.10"

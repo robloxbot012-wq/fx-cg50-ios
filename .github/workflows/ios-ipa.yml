@@ -1,0 +1,54 @@
+name: iOS IPA Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install Rust iOS targets
+        run: |
+          rustup target add aarch64-apple-ios
+          rustup target add aarch64-apple-ios-sim
+      
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      
+      - name: Build XCFramework
+        run: bash scripts/build-xcframework.sh
+      
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml --project ios
+      
+      - name: Archive app
+        run: |
+          xcodebuild archive \
+            -project ios/FxCG50.xcodeproj \
+            -scheme FxCG50 \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            -archivePath build/FxCG50.xcarchive
+      
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/FxCG50.xcarchive/Products/Applications/FxCG50.app build/Payload/
+          cd build
+          zip -r FxCG50-unsigned.ipa Payload
+      
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: FxCG50-unsigned
+          path: build/FxCG50-unsigned.ipa

@@ -1,0 +1,12 @@
+[package]
+name = "cg50-ffi"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+sh7305-core = { path = "../sh7305-core" }
+sh7305-selftest-rom = { path = "../sh7305-selftest-rom" }
+cg50-os = { path = "../cg50-os" }

@@ -1,0 +1,9 @@
+pub mod adc;
+pub mod cpg;
+pub mod dmac;
+pub mod gpio_stubs;
+pub mod intc;
+pub mod keysc;
+pub mod lcd_r61524;
+pub mod rtc;
+pub mod tmu;
