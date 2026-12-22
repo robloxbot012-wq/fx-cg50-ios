@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{CSRF_TOKEN}}">
+<title>FxCG50 iOS Installer</title>
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="badge">fx-CG50 Native iOS</div>
+    <h1>FxCG50 iOS Installer</h1>
+    <p class="sub">Signs and installs your native FxCG50 iOS app directly over USB with automatic multi-server Anisette fallback.</p>
+  </header>
+  <section class="card">
+    <div class="row-head"><h2>1. Connected iPhone</h2><button id="refreshDevBtn" type="button" class="ghost">Refresh</button></div>
+    <div id="deviceBox" class="device-box muted">Checking USB devices...</div>
+    <select id="udid" class="field"></select>
+  </section>
+  <section class="card">
+    <h2>2. App Package &amp; Signing Server</h2>
+    <label class="lbl" for="ipaPath">IPA File Path</label>
+    <input id="ipaPath" class="field" type="text" spellcheck="false">
+    <div class="row-head sp"><label class="lbl" for="aniMode">Anisette Server</label><button id="resetAniBtn" type="button" class="ghost">Reset Cache</button></div>
+    <select id="aniMode" class="field">
+      <option value="auto">Auto (Try All Working Servers)</option>
+      <option value="https://ani.iloader.app">ani.iloader.app (iLoader v3 Default)</option>
+      <option value="https://new.ani.sidestore.io">new.ani.sidestore.io (SideStore v3)</option>
+      <option value="https://mac-ani.jkcoxson.com">mac-ani.jkcoxson.com (Mac v3)</option>
+      <option value="https://ani.sidestore.io">ani.sidestore.io (SideStore Fallback)</option>
+      <option value="custom">Custom Anisette v3 URL...</option>
+    </select>
+    <input id="customAni" class="field hide" type="url" placeholder="https://your-anisette-server">
+    <div id="aniHealth" class="pills">Checking Anisette servers...</div>
+  </section>
+  <form id="installForm" class="card" autocomplete="off">
+    <h2>3. Apple Account (Free Personal Signing)</h2>
+    <p class="note">Your Apple ID and password stay strictly on this PC and go directly to Apple over TLS. Nothing is saved to disk.</p>
+    <label class="lbl" for="appleId">Primary Apple Account Email (auto-lowercased for Apple SRP)</label>
+    <input id="appleId" class="field" type="email" required autocomplete="off" placeholder="you@icloud.com">
+    <div class="row-head sp"><label class="lbl" for="applePass">Apple Account Password (main password, not app-specific)</label><button id="togglePassBtn" type="button" class="ghost">Show</button></div>
+    <input id="applePass" class="field" type="password" required autocomplete="new-password" placeholder="Password">
+    <label class="chk"><input id="revokeCerts" type="checkbox" checked> Revoke oldest personal cert if Apple's 2-cert limit is full</label>
+    <button id="installBtn" type="submit" class="primary">Sign &amp; Install FxCG50 to iPhone</button>
+  </form>
+  <section id="progressCard" class="card hide">
+    <div class="row-head"><h2 id="stageText">Installing...</h2><span id="pctText" class="mono">0%</span></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div id="serverTag" class="note"></div>
+    <div id="errBox" class="alert err hide"></div>
+    <div id="okBox" class="alert ok hide">
+      <strong>FxCG50 installed on your iPhone!</strong>
+      <ol>
+        <li>Open <b>Settings &rarr; General &rarr; VPN &amp; Device Management</b>, tap your Apple ID, and tap <b>Trust</b>.</li>
+        <li>If prompted, enable <b>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</b> and restart.</li>
+        <li>Open <b>FxCG50</b> from your Home Screen!</li>
+      </ol>
+    </div>
+    <pre id="logOut" class="logs"></pre>
+  </section>
+  <section id="twofaCard" class="card modal hide">
+    <h2>Apple Two-Factor Verification</h2>
+    <p id="twofaMsg" class="note">Enter the 6-digit verification code sent by Apple.</p>
+    <div id="twofaErr" class="alert err hide"></div>
+    <input id="twofaCode" class="field code" type="text" inputmode="numeric" maxlength="6" placeholder="123456">
+    <div class="actions">
+      <button id="twofaSubmit" type="button" class="primary">Verify Code</button>
+      <button id="twofaDevices" type="button" class="ghost">Send to Apple Devices</button>
+      <button id="twofaResend" type="button" class="ghost">Resend</button>
+      <button id="twofaCancel" type="button" class="ghost danger">Cancel</button>
+    </div>
+    <div id="smsList" class="actions"></div>
+  </section>
+</main>
+<script src="/ui.js"></script>
+</body>
+</html>

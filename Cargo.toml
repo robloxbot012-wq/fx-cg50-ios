@@ -7,6 +7,7 @@ members = [
     "crates/cg50-ffi",
     "crates/cg50-wasm",
     "crates/cg50-cli",
+    "crates/cg50-ios-installer",
 ]
 
 [workspace.package]

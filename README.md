@@ -19,6 +19,7 @@ Works immediately out of the box with the built-in Casio fx-CG50 OS (12-app Main
 | Headless CLI | `crates/cg50-cli` | Boot diagnostics, scripted key input, RGBA PNG dump, save-state determinism checks |
 | Offline PWA | `web/` | Zero-npm static iOS PWA with authentic portrait faceplate and landscape zoomed-LCD focus view |
 | Native iOS app | `ios/` | SwiftUI iOS 16+ app (`XcodeGen` `ios/project.yml`) + GitHub Actions macOS `.ipa` workflow |
+| Built-in iOS USB Installer | `crates/cg50-ios-installer` | Standalone Rust Windows/macOS/Linux USB installer (`usbmuxd` + multi-server Anisette v3 fallback + local web UI) to sign and install `FxCG50-unsigned.ipa` directly to iPhone |
 
 ## 1. Test Your Real Casio fx-CG50 Flash Dump Locally
 
@@ -72,6 +73,16 @@ Push this repository to GitHub and trigger `.github/workflows/ios-ipa.yml` (manu
 3. Generates the Xcode project via `xcodegen generate --spec ios/project.yml`.
 4. Archives an unsigned `FxCG50-unsigned.ipa` artifact ready for AltStore, SideStore, TrollStore, or Xcode signing.
 
+### Built-In USB Installer (Windows / macOS / Linux, No Third-Party Sideloader Needed)
+
+Plug your iPhone in via USB (with Apple Mobile Device Service / `usbmuxd` running) and launch the built-in installer:
+
+```powershell
+cargo run --release -p cg50-ios-installer
+```
+
+It opens `http://127.0.0.1:4175/` with `dist-ios/FxCG50-unsigned.ipa` pre-selected, live USB iPhone detection, automatic 4-server Anisette v3 fallback, and interactive Apple 2FA verification.
+
 ### Option B: Local macOS + Xcode 15+
 
 ```bash
@@ -82,3 +93,7 @@ open FxCG50.xcodeproj
 ```
 
 Select your Apple Developer team in Signing & Capabilities and deploy directly to your iPhone.
+
+## License
+
+This project is open source under the [MIT License](LICENSE).

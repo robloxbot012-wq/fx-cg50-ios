@@ -7,6 +7,9 @@ web/dist
 *.ovl
 *.png
 *.ipa
+dist-ios/
+*.p12
+*.mobileprovision
 ios/*.xcodeproj
 ios/Frameworks
 graphify-out
