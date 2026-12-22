@@ -1,4 +1,6 @@
 pub mod eval;
+pub mod exact_poly;
+pub mod exact_surd;
 pub mod format;
 pub mod funcs;
 pub mod gsolve;
@@ -10,6 +12,8 @@ pub mod solver;
 pub mod stats;
 
 pub use eval::{eval_expr, eval_readonly, eval_with_x, EvalContext, Value};
+pub use exact_poly::{exact_root_from_f64, solve_polynomial_exact};
+pub use exact_surd::{exact_real_math, format_complex_dec, format_rational_math, ExactRoot};
 pub use format::{format_f64, format_value, DisplayFormat};
 pub use gsolve::{definite_integral, find_extrema, find_intersections, find_roots};
 pub use matrix::Matrix;

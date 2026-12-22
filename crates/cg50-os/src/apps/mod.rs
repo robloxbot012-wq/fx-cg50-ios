@@ -1,5 +1,6 @@
 pub mod conic;
 pub mod equation;
+pub mod equation_render;
 pub mod extras_a;
 pub mod extras_b;
 pub mod extras_c;

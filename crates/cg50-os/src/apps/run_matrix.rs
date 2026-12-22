@@ -1,6 +1,6 @@
 use sh7305_core::KeyId;
 use crate::display::*;
-use crate::math::{eval_expr, format_f64, format_value};
+use crate::math::{eval_expr, exact_real_math, exact_root_from_f64, format_f64, format_rational_math, format_value, Value};
 use crate::os::frac_edit;
 use crate::os::key_input::key_to_token;
 use crate::os::state::{HistoryEntry, RunBank};
@@ -170,7 +170,7 @@ pub fn render_run_matrix(os: &Cg50Os, c: &mut Canvas) {
         return;
     }
 
-    // Show last 3 history entries (each 42px) + live 2D input bar at y=156..192
+    // Show last 3 history entries on authentic Casio pure-white sheet + active input line
     let visible = os.run.history.len().min(3);
     let start = os.run.history.len() - visible;
     for (idx, entry) in os.run.history[start..].iter().enumerate() {
@@ -183,29 +183,36 @@ pub fn render_run_matrix(os: &Cg50Os, c: &mut Canvas) {
         match &entry.result {
             Ok(v) => {
                 let mixed = entry.mixed_override.unwrap_or(os.setup.mixed_frac);
-                if os.setup.math_io {
-                    if let Some(frac) = extract_fraction(v, mixed, entry.force_decimal) {
-                        draw_fraction_right(c, 374, y + 20, &frac, CASIO_BLUE_DARK);
-                    } else {
-                        let s = format_value(v, mixed, entry.force_decimal, os.setup.display_fmt);
-                        c.draw_text_right(374, y + 14, &s, CASIO_BLUE_DARK, 2);
+                let exact_math = if os.setup.math_io && !entry.force_decimal {
+                    match v {
+                        Value::Exact(r) if r.den > 1 => Some(format_rational_math(*r, mixed)),
+                        Value::Real(x) => exact_real_math(*x, mixed),
+                        Value::Complex(re, im) if im.abs() > 1e-10 => {
+                            let er = exact_root_from_f64(*re, *im, mixed, os.setup.display_fmt);
+                            if er.math_str != er.dec_str { Some(er.math_str) } else { None }
+                        }
+                        _ => None,
                     }
+                } else { None };
+                if let Some(m) = exact_math {
+                    draw_math_right(c, 374, y + 22, &m, 2, BLACK);
                 } else {
                     let s = format_value(v, mixed, entry.force_decimal, os.setup.display_fmt);
-                    c.draw_text_right(374, y + 14, &s, CASIO_BLUE_DARK, 2);
+                    c.draw_text_right(374, y + 14, &s, BLACK, 2);
                 }
             }
             Err(err) => c.draw_text_right(374, y + 16, err, CASIO_RED, 1),
         }
-        c.fill_rect(6, y + 39, 372, 1, GRID_LIGHT);
+        for dx in (8..376).step_by(4) { c.fill_rect(dx, y + 39, 2, 1, GRID_LIGHT); }
     }
 
-    // Active 2D input line (36px tall so stacked fractions + boxes render cleanly)
+    // Active 2D input line (clean Casio white sheet with subtle left focus bar)
     let iy = SOFTKEY_Y - 38;
-    c.fill_rect(4, iy, 376, 36, CASIO_BLUE_LIGHT);
-    c.stroke_rect(4, iy, 376, 36, CASIO_BLUE);
+    c.fill_rect(4, iy, 376, 36, WHITE);
+    c.fill_rect(4, iy, 3, 36, CASIO_BLUE);
+    c.fill_rect(4, iy, 376, 1, GRID_LIGHT);
     let cur = if (os.frame_counter / 24) % 2 == 0 { Some(os.run.input.cursor) } else { None };
-    draw_math_line(c, 10, iy + 18, 362, &os.run.input.buf, cur, 2, BLACK, CASIO_BLUE);
+    draw_math_line(c, 12, iy + 18, 360, &os.run.input.buf, cur, 2, BLACK, CASIO_BLUE);
 
     let sk = match os.run.bank {
         RunBank::Home => [SoftKey::action("JUMP"), SoftKey::folder("DEL"), SoftKey::folder("MAT"), SoftKey::folder("MATH"), SoftKey::folder("OPTN"), SoftKey::folder("VARS")],

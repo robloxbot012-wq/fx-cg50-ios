@@ -18,14 +18,14 @@ pub fn handle_menu_key(os: &mut Cg50Os, key: KeyId) {
 }
 
 pub fn render_menu(os: &Cg50Os, c: &mut Canvas) {
-    c.fill_vgradient(0, BODY_Y, 384, BODY_H, MENU_BG_TOP, MENU_BG_BOT);
+    c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
     for (i, app) in AppId::ALL.iter().enumerate() {
         draw_app_icon(c, *app, 10 + ((i % 4) as i32) * 93, BODY_Y + 7 + ((i / 4) as i32) * 53, i == os.menu_sel);
     }
     let sel = AppId::from_u8(os.menu_sel as u8);
     c.fill_vgradient(0, SOFTKEY_Y, 384, 24, STATUS_TOP, STATUS_BOT);
     c.fill_rect(0, SOFTKEY_Y, 384, 1, STATUS_BORDER);
-    c.draw_text(10, SOFTKEY_Y + 7, &format!("[{}] {}  -  EXE to Open", sel.shortcut(), sel.title()), CASIO_BLUE_DARK, 1);
+    c.draw_text_centered(192, SOFTKEY_Y + 7, &format!("[{}] {}", sel.shortcut(), sel.title()), CASIO_BLUE_DARK, 1);
 }
 
 pub fn handle_setup_key(os: &mut Cg50Os, key: KeyId) {

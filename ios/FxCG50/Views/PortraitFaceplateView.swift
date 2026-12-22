@@ -125,7 +125,16 @@ private extension PortraitFaceplateView {
                 .frame(width: lcdW, height: lcdH)
                 .background(Color.black)
                 .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 4, style: .continuous)
+                        .strokeBorder(
+                            LinearGradient(
+                                colors: [Color(white: 0.72), Color(white: 0.30), Color(white: 0.58)],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 1.5
+                        )
+                )
 
             HStack(spacing: 4) {
                 ForEach(keypad.sortedKeys(in: "fn")) { key in

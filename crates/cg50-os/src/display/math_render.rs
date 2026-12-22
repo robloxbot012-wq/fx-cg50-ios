@@ -59,12 +59,43 @@ pub fn has_math_frac(expr: &str) -> bool {
     expr.contains(F_OPEN)
 }
 
+fn draw_text_rad(c: &mut Canvas, mut x: i32, y: i32, text: &str, color: Rgba, scale: i32) {
+    let chars: Vec<char> = text.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        let s: String = chars[i..=i].iter().collect();
+        c.draw_text(x, y, &s, color, scale);
+        if chars[i] == '√' {
+            let mut j = i + 1;
+            while j < chars.len() && (chars[j].is_ascii_digit() || chars[j] == '.') { j += 1; }
+            if j > i + 1 {
+                let rad_w = ((j - i - 1) as i32) * 7 * scale;
+                c.fill_rect(x + 5 * scale, y, rad_w + scale, scale.min(2), color);
+            }
+        }
+        x += 7 * scale;
+        i += 1;
+    }
+}
+
 fn draw_slot(c: &mut Canvas, x: i32, y: i32, text: &str, active: bool, color: Rgba) {
     if text.is_empty() {
         c.stroke_rect(x, y - 1, 8, 10, if active { CASIO_BLUE } else { CARD_BORDER });
     } else {
-        c.draw_text(x, y, text, color, 1);
+        draw_text_rad(c, x, y, text, color, 1);
     }
+}
+
+pub fn draw_math_right(c: &mut Canvas, right_x: i32, cy: i32, expr: &str, main_scale: i32, color: Rgba) {
+    let chars: Vec<char> = expr.chars().collect();
+    let mut scale = main_scale;
+    let mut w = measure_math_line(&chars, scale);
+    if w > 350 && scale > 1 {
+        scale = 1;
+        w = measure_math_line(&chars, scale);
+    }
+    let x0 = (right_x - w).max(8);
+    draw_math_line(c, x0, cy, (right_x - x0).max(40), expr, None, scale, color, CASIO_BLUE);
 }
 
 pub fn draw_math_line(
@@ -112,9 +143,9 @@ pub fn draw_math_line(
                 let act_n = cursor.is_some_and(|k| k >= num_start && k <= bar);
                 let act_d = cursor.is_some_and(|k| k >= bar + 1 && k <= close);
                 if x + bw >= x0 {
-                    draw_slot(c, nx, cy - 10, &n_str, act_n, color);
-                    c.fill_rect(x, cy - 1, bw, 1, color);
-                    draw_slot(c, dx, cy + 2, &d_str, act_d, color);
+                    draw_slot(c, nx, cy - 11, &n_str, act_n, color);
+                    c.fill_rect(x, cy - 1, bw, if main_scale >= 2 { 2 } else { 1 }, color);
+                    draw_slot(c, dx, cy + 3, &d_str, act_d, color);
                 }
                 if act_n { cur_rect = Some((nx + (cursor.unwrap() - num_start) as i32 * 7, cy - 11, 10)); }
                 if act_d { cur_rect = Some((dx + (cursor.unwrap() - (bar + 1)) as i32 * 7, cy + 1, 10)); }
@@ -124,7 +155,17 @@ pub fn draw_math_line(
             }
         }
         let s: String = chars[i..=i].iter().collect();
-        if x >= x0 - 14 { c.draw_text(x, cy - 4 * main_scale, &s, color, main_scale); }
+        if x >= x0 - 14 {
+            c.draw_text(x, cy - 4 * main_scale, &s, color, main_scale);
+            if chars[i] == '√' {
+                let mut j = i + 1;
+                while j < chars.len() && (chars[j].is_ascii_digit() || chars[j] == '.') { j += 1; }
+                if j > i + 1 {
+                    let rad_w = ((j - i - 1) as i32) * 7 * main_scale;
+                    c.fill_rect(x + 5 * main_scale, cy - 4 * main_scale, rad_w + main_scale, main_scale.min(2), color);
+                }
+            }
+        }
         x += 7 * main_scale;
         i += 1;
     }

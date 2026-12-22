@@ -48,10 +48,16 @@ struct ReplayDPadView: View {
         ZStack {
             Circle()
                 .fill(RadialGradient(
-                    colors: [CasioFaceplateTheme.panel, CasioFaceplateTheme.dpadDish],
-                    center: .center, startRadius: diameter * 0.08, endRadius: diameter * 0.52
+                    colors: [Color(red: 0x3A / 255.0, green: 0x3E / 255.0, blue: 0x48 / 255.0), CasioFaceplateTheme.dpadDish],
+                    center: .center, startRadius: diameter * 0.08, endRadius: diameter * 0.50
                 ))
-                .overlay(Circle().strokeBorder(CasioFaceplateTheme.bezelStroke, lineWidth: 1.5))
+                .overlay(Circle().strokeBorder(
+                    LinearGradient(
+                        colors: [Color(white: 0.78), Color(white: 0.36), Color(white: 0.65)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 2.0
+                ))
             Circle()
                 .fill(CasioFaceplateTheme.dpadHub)
                 .frame(width: hub, height: hub)

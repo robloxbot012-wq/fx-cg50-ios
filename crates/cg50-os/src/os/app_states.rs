@@ -51,6 +51,8 @@ pub struct EquationState {
     pub view: EqView, pub siml_n: usize,
     pub siml_a: Vec<Vec<f64>>, pub siml_b: Vec<f64>, pub siml_sol: Result<Vec<f64>, String>,
     pub poly_deg: usize, pub poly_c: Vec<f64>, pub poly_sol: Result<Vec<(f64, f64)>, String>,
+    pub poly_exact: Result<Vec<crate::math::ExactRoot>, String>,
+    pub sol_sel: usize, pub sol_decimal: bool, pub sol_mixed: Option<bool>,
     pub row: usize, pub col: usize, pub editing: bool, pub edit: TextEdit,
     pub solver_expr: TextEdit, pub solver_x: f64, pub solver_msg: String,
 }
@@ -61,7 +63,9 @@ impl Default for EquationState {
             view: EqView::Menu, siml_n: 2,
             siml_a: vec![vec![2.0, 1.0], vec![1.0, -1.0]], siml_b: vec![5.0, 1.0],
             siml_sol: Ok(Vec::new()), poly_deg: 2, poly_c: vec![1.0, -3.0, 2.0],
-            poly_sol: Ok(Vec::new()), row: 0, col: 0, editing: false, edit: TextEdit::default(),
+            poly_sol: Ok(Vec::new()), poly_exact: Ok(Vec::new()),
+            sol_sel: 0, sol_decimal: false, sol_mixed: None,
+            row: 0, col: 0, editing: false, edit: TextEdit::default(),
             solver_expr: TextEdit::from_str("X^2-2=0"), solver_x: 1.0, solver_msg: String::new(),
         }
     }

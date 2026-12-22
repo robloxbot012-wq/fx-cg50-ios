@@ -92,27 +92,34 @@ pub fn draw_softkey_bar(c: &mut Canvas, keys: &[Option<SoftKey>; 6]) {
     c.fill_rect(0, SOFTKEY_Y, 384, SOFTKEY_H, WHITE);
     c.fill_rect(0, SOFTKEY_Y, 384, 1, SOFTKEY_BORDER);
     for (i, slot) in keys.iter().enumerate() {
-        let x = (i as i32) * 64 + 1;
-        let w = 62;
-        let y = SOFTKEY_Y + 2;
-        let h = SOFTKEY_H - 3;
+        let x = (i as i32) * 64 + 2;
+        let w = 60;
+        let y = SOFTKEY_Y + 3;
+        let h = SOFTKEY_H - 4;
         let Some(sk) = slot else { continue };
         match sk.style {
             SoftKeyStyle::Action => {
-                c.fill_vgradient(x, y, w, h, SOFTKEY_TOP, SOFTKEY_BOT);
-                c.stroke_rect(x, y, w, h, SOFTKEY_BORDER);
+                c.fill_vgradient(x, y, w, h, WHITE, SOFTKEY_BOT);
+                c.stroke_rect(x, y, w, h, SOFTKEY_DARK);
+                c.fill_rect(x + 1, y + 1, w - 2, 1, WHITE);
+                c.fill_rect(x + 1, y + h - 2, w - 2, 1, CARD_BORDER);
                 c.draw_text_centered(x + w / 2, y + 6, sk.label, BLACK, 1);
             }
             SoftKeyStyle::Folder => {
-                c.fill_vgradient(x, y, w, h, SOFTKEY_TOP, SOFTKEY_BOT);
-                c.stroke_rect(x, y, w, h, SOFTKEY_BORDER);
-                c.fill_rect(x + w - 7, y, 7, 6, WHITE);
-                c.fill_rect(x + w - 7, y + 5, 7, 1, SOFTKEY_BORDER);
-                c.fill_rect(x + w - 7, y, 1, 6, SOFTKEY_BORDER);
+                // Iconic Casio fx-CG50 dark-notched folder tab
+                c.fill_vgradient(x, y, w, h, WHITE, SOFTKEY_BOT);
+                c.stroke_rect(x, y, w, h, SOFTKEY_DARK);
+                c.fill_rect(x + 1, y + 1, w - 2, 1, WHITE);
+                for d in 0..7 {
+                    c.fill_rect(x + w - 1 - d, y + d, d + 1, 1, WHITE);
+                    c.set_pixel(x + w - 1 - d, y + d, SOFTKEY_DARK);
+                }
+                c.fill_rect(x + w - 7, y + 6, 7, 1, SOFTKEY_DARK);
+                c.fill_rect(x + w - 7, y, 1, 6, SOFTKEY_DARK);
                 c.draw_text_centered(x + w / 2 - 2, y + 6, sk.label, CASIO_BLUE_DARK, 1);
             }
             SoftKeyStyle::Selected => {
-                c.fill_vgradient(x, y, w, h, CASIO_BLUE, SOFTKEY_DARK);
+                c.fill_vgradient(x, y, w, h, CASIO_BLUE_DARK, SOFTKEY_DARK);
                 c.stroke_rect(x, y, w, h, BLACK);
                 c.draw_text_centered(x + w / 2, y + 6, sk.label, WHITE, 1);
             }

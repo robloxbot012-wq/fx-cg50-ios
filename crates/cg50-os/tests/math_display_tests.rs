@@ -100,3 +100,43 @@ fn math_io_stacked_fractions_parse_edit_and_render() {
     tap(&mut os, KeyId::Sd);
     assert_eq!(os.run.history[0].mixed_override, Some(true));
 }
+
+#[test]
+fn casio_exact_polynomial_surds_and_run_matrix_outputs() {
+    let fmt = DisplayFormat::Norm1;
+    let r_sqrt2 = solve_polynomial_exact(&[1.0, 0.0, -2.0], false, fmt).unwrap();
+    assert_eq!(r_sqrt2[0].math_str, "√2");
+    assert_eq!(r_sqrt2[1].math_str, "-√2");
+
+    let r_golden = solve_polynomial_exact(&[1.0, -1.0, -1.0], false, fmt).unwrap();
+    assert_eq!(r_golden[0].math_str, "⟦1+√5⟨2⟧");
+    assert_eq!(r_golden[1].math_str, "⟦1-√5⟨2⟧");
+
+    let r_cplx = solve_polynomial_exact(&[1.0, 1.0, 1.0], false, fmt).unwrap();
+    assert_eq!(r_cplx[0].math_str, "-⟦1⟨2⟧+⟦√3⟨2⟧i");
+    assert_eq!(r_cplx[1].math_str, "-⟦1⟨2⟧-⟦√3⟨2⟧i");
+
+    let r_double = solve_polynomial_exact(&[1.0, -2.0, 1.0], false, fmt).unwrap();
+    assert_eq!(r_double.len(), 1);
+    assert_eq!(r_double[0].math_str, "1");
+
+    let r_frac = solve_polynomial_exact(&[2.0, -3.0, 1.0], false, fmt).unwrap();
+    assert_eq!(r_frac[0].math_str, "1");
+    assert_eq!(r_frac[1].math_str, "⟦1⟨2⟧");
+
+    assert_eq!(exact_real_math(8.0_f64.sqrt(), false).as_deref(), Some("2√2"));
+    assert_eq!(exact_real_math(std::f64::consts::FRAC_1_SQRT_2, false).as_deref(), Some("⟦√2⟨2⟧"));
+    assert_eq!(exact_real_math(3.0 * std::f64::consts::PI / 4.0, false).as_deref(), Some("⟦3π⟨4⟧"));
+
+    use sh7305_core::{HostWallClock, KeyId};
+    let mut os = cg50_os::Cg50Os::new(HostWallClock::default());
+    let tap = |os: &mut cg50_os::Cg50Os, k: KeyId| { os.set_key(k, true); os.set_key(k, false); os.step_frame(); };
+    tap(&mut os, KeyId::Xot); // Open Equation [A]
+    tap(&mut os, KeyId::F2);  // Polynomial
+    tap(&mut os, KeyId::F1);  // SOLV default X^2 - 3X + 2 = 0
+    assert_eq!(os.eq.sol_sel, 0);
+    tap(&mut os, KeyId::Down);
+    assert_eq!(os.eq.sol_sel, 1);
+    tap(&mut os, KeyId::Sd);
+    assert!(os.eq.sol_decimal);
+}
