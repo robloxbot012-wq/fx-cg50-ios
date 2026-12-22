@@ -1,6 +1,7 @@
 pub mod app_states;
 pub mod edit;
 pub mod extra_states;
+pub mod frac_edit;
 pub mod key_input;
 pub mod savestate;
 pub mod state;

@@ -60,3 +60,43 @@ fn matrix_solvers_gsolve_and_stats_work() {
     let lr = compute_linear_reg(&[1.0, 2.0, 3.0], &[3.0, 5.0, 7.0]).unwrap();
     assert!((lr.a - 2.0).abs() < 1e-9 && (lr.b - 1.0).abs() < 1e-9);
 }
+
+#[test]
+fn math_io_stacked_fractions_parse_edit_and_render() {
+    let mut ctx = EvalContext::default();
+    let v1 = eval_expr("⟦1+2⟨3+4⟧+⟦1⟩3⟨4⟧", &mut ctx).unwrap();
+    // 3/7 + 7/4 = 61/28
+    assert_eq!(format_value(&v1, false, false, DisplayFormat::Norm1), "61⌟28");
+    assert_eq!(format_value(&v1, true, false, DisplayFormat::Norm1), "2⌟5⌟28");
+
+    let frac = cg50_os::display::extract_fraction(&v1, true, false).unwrap();
+    assert!(!frac.neg);
+    assert_eq!(frac.whole.as_deref(), Some("2"));
+    assert_eq!(frac.num, "5");
+    assert_eq!(frac.den, "28");
+
+    let mut canvas = Canvas::new();
+    canvas.clear(WHITE);
+    cg50_os::display::draw_fraction_right(&mut canvas, 374, 46, &frac, cg50_os::display::CASIO_BLUE_DARK);
+    // Verify horizontal vinculum bar pixels are drawn at y = 45
+    let bar_px = (320..374).filter(|&x| canvas.pixels[((45 * 384 + x) * 4) as usize] != 255).count();
+    assert!(bar_px >= 14, "expected horizontal fraction bar pixels, got {bar_px}");
+
+    // Verify Casio key input: "7" -> Frac -> "4" -> EXE -> stacked fraction, SHIFT+SD toggles mixed
+    use sh7305_core::{HostWallClock, KeyId};
+    let mut os = cg50_os::Cg50Os::new(HostWallClock::default());
+    let tap = |os: &mut cg50_os::Cg50Os, k: KeyId| {
+        os.set_key(k, true); os.set_key(k, false); os.step_frame();
+    };
+    tap(&mut os, KeyId::Exe); // Open Run-Matrix
+    tap(&mut os, KeyId::Key7);
+    tap(&mut os, KeyId::Frac);
+    tap(&mut os, KeyId::Key4);
+    assert_eq!(os.run.input.buf, "⟦7⟨4⟧");
+    tap(&mut os, KeyId::Exe);
+    assert_eq!(os.run.history.len(), 1);
+    assert_eq!(os.run.history[0].mixed_override, None);
+    tap(&mut os, KeyId::Shift);
+    tap(&mut os, KeyId::Sd);
+    assert_eq!(os.run.history[0].mixed_override, Some(true));
+}

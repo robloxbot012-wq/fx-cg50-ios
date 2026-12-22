@@ -45,7 +45,7 @@ struct Parser<'a> { toks: Vec<Token>, pos: usize, ctx: &'a EvalContext }
 impl<'a> Parser<'a> {
     fn peek(&self) -> Option<&Token> { self.toks.get(self.pos) }
     fn next(&mut self) -> Option<Token> { let t = self.toks.get(self.pos).cloned(); if t.is_some() { self.pos += 1; } t }
-    fn starts_implicit(tok: &Token) -> bool { matches!(tok, Token::LParen | Token::Ident(_) | Token::Num(_, _)) }
+    fn starts_implicit(tok: &Token) -> bool { matches!(tok, Token::LParen | Token::Ident(_) | Token::Num(_, _) | Token::FracOpen) }
 
     fn parse_add(&mut self) -> Result<Value, &'static str> {
         let mut v = self.parse_mul()?;
@@ -127,6 +127,7 @@ impl<'a> Parser<'a> {
                 if matches!(self.peek(), Some(Token::RParen)) { self.pos += 1; }
                 Ok(v)
             }
+            Token::FracOpen => self.parse_math_frac(),
             Token::Ident(name) => self.parse_ident(name),
             _ => Err("Syntax ERROR"),
         }
@@ -166,6 +167,25 @@ impl<'a> Parser<'a> {
         }
         if let Some(idx) = EvalContext::var_index(&name) { return Ok(Value::Real(self.ctx.vars[idx])); }
         Err("Syntax ERROR")
+    }
+
+    fn parse_math_frac(&mut self) -> Result<Value, &'static str> {
+        let first = self.parse_add()?;
+        if matches!(self.peek(), Some(Token::FracWhole)) {
+            self.pos += 1;
+            let num = self.parse_add()?;
+            if !matches!(self.peek(), Some(Token::FracBar)) { return Err("Syntax ERROR"); }
+            self.pos += 1;
+            let den = self.parse_add()?;
+            if matches!(self.peek(), Some(Token::FracClose)) { self.pos += 1; }
+            let frac = v_div(num, den)?;
+            return if val_as_real(&first)? < 0.0 { v_sub(first, frac) } else { v_add(first, frac) };
+        }
+        if !matches!(self.peek(), Some(Token::FracBar)) { return Err("Syntax ERROR"); }
+        self.pos += 1;
+        let den = self.parse_add()?;
+        if matches!(self.peek(), Some(Token::FracClose)) { self.pos += 1; }
+        v_div(first, den)
     }
 }
 

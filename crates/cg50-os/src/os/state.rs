@@ -51,6 +51,7 @@ pub struct HistoryEntry {
     pub expr: String,
     pub result: Result<Value, String>,
     pub force_decimal: bool,
+    pub mixed_override: Option<bool>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

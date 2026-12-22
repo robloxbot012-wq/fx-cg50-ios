@@ -3,6 +3,7 @@ pub enum Token {
     Num(f64, Option<i128>),
     Ident(String),
     Plus, Minus, Mul, Div, Pow, Frac,
+    FracOpen, FracWhole, FracBar, FracClose,
     LParen, RParen, Comma, Arrow, Bang, Sq, Cube, Inv,
 }
 
@@ -58,6 +59,10 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, &'static str> {
             '/' | '÷' => out.push(Token::Div),
             '^' => out.push(Token::Pow),
             '⌟' => out.push(Token::Frac),
+            '⟦' => out.push(Token::FracOpen),
+            '⟩' => out.push(Token::FracWhole),
+            '⟨' => out.push(Token::FracBar),
+            '⟧' => out.push(Token::FracClose),
             '(' => out.push(Token::LParen),
             ')' => out.push(Token::RParen),
             ',' => out.push(Token::Comma),

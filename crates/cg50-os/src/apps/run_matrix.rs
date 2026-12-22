@@ -1,6 +1,7 @@
 use sh7305_core::KeyId;
 use crate::display::*;
 use crate::math::{eval_expr, format_f64, format_value};
+use crate::os::frac_edit;
 use crate::os::key_input::key_to_token;
 use crate::os::state::{HistoryEntry, RunBank};
 use crate::os::Cg50Os;
@@ -15,10 +16,12 @@ pub fn handle_run_key(os: &mut Cg50Os, key: KeyId, shift: bool, alpha: bool) {
         KeyId::Vars => { os.run.bank = RunBank::Vars; return; }
         KeyId::Exit => { os.run.bank = RunBank::Home; return; }
         KeyId::AcOn => { os.run.input.clear(); os.run.hist_cursor = None; return; }
-        KeyId::Del => { os.run.input.backspace(); return; }
+        KeyId::Del => { frac_edit::backspace_math(&mut os.run.input); return; }
         KeyId::Left => { os.run.input.move_left(); return; }
         KeyId::Right => { os.run.input.move_right(); return; }
+        KeyId::Frac if !alpha && os.setup.math_io => { frac_edit::insert_fraction(&mut os.run.input, shift); return; }
         KeyId::Up => {
+            if frac_edit::move_up(&mut os.run.input) { return; }
             if !os.run.history.is_empty() {
                 let idx = os.run.hist_cursor.map(|i| i.saturating_sub(1)).unwrap_or(os.run.history.len() - 1);
                 os.run.hist_cursor = Some(idx);
@@ -27,26 +30,30 @@ pub fn handle_run_key(os: &mut Cg50Os, key: KeyId, shift: bool, alpha: bool) {
             return;
         }
         KeyId::Down => {
+            if frac_edit::move_down(&mut os.run.input) { return; }
             if let Some(i) = os.run.hist_cursor {
                 if i + 1 < os.run.history.len() {
                     os.run.hist_cursor = Some(i + 1);
                     os.run.input.set(&os.run.history[i + 1].expr);
-                } else {
-                    os.run.hist_cursor = None;
-                    os.run.input.clear();
-                }
+                } else { os.run.hist_cursor = None; os.run.input.clear(); }
             }
             return;
         }
         KeyId::Sd if !alpha => {
-            if let Some(last) = os.run.history.last_mut() { last.force_decimal = !last.force_decimal; }
+            if let Some(last) = os.run.history.last_mut() {
+                if shift {
+                    let cur = last.mixed_override.unwrap_or(os.setup.mixed_frac);
+                    last.mixed_override = Some(!cur);
+                    last.force_decimal = false;
+                } else { last.force_decimal = !last.force_decimal; }
+            }
             return;
         }
         KeyId::Exe => {
             let expr = os.run.input.buf.trim().to_string();
             if !expr.is_empty() {
                 let res = eval_expr(&expr, &mut os.ctx).map_err(|e| e.to_string());
-                os.run.history.push(HistoryEntry { expr, result: res, force_decimal: false });
+                os.run.history.push(HistoryEntry { expr, result: res, force_decimal: false, mixed_override: None });
                 if os.run.history.len() > 48 { os.run.history.remove(0); }
                 os.run.input.clear();
                 os.run.hist_cursor = None;
@@ -163,35 +170,42 @@ pub fn render_run_matrix(os: &Cg50Os, c: &mut Canvas) {
         return;
     }
 
-    // Show last 3 history entries (each 42px: 18px expr + 22px right-aligned result) + live input bar at y=156..190
+    // Show last 3 history entries (each 42px) + live 2D input bar at y=156..192
     let visible = os.run.history.len().min(3);
     let start = os.run.history.len() - visible;
     for (idx, entry) in os.run.history[start..].iter().enumerate() {
-        let y = BODY_Y + 4 + (idx as i32) * 42;
-        c.draw_text(8, y, &entry.expr, BLACK, 1);
+        let y = BODY_Y + 2 + (idx as i32) * 42;
+        if os.setup.math_io && has_math_frac(&entry.expr) {
+            draw_math_line(c, 8, y + 14, 240, &entry.expr, None, 1, BLACK, CASIO_BLUE);
+        } else {
+            c.draw_text(8, y + 2, &entry.expr, BLACK, 1);
+        }
         match &entry.result {
             Ok(v) => {
-                let s = format_value(v, os.setup.mixed_frac, entry.force_decimal, os.setup.display_fmt);
-                c.draw_text_right(374, y + 14, &s, CASIO_BLUE_DARK, 2);
+                let mixed = entry.mixed_override.unwrap_or(os.setup.mixed_frac);
+                if os.setup.math_io {
+                    if let Some(frac) = extract_fraction(v, mixed, entry.force_decimal) {
+                        draw_fraction_right(c, 374, y + 20, &frac, CASIO_BLUE_DARK);
+                    } else {
+                        let s = format_value(v, mixed, entry.force_decimal, os.setup.display_fmt);
+                        c.draw_text_right(374, y + 14, &s, CASIO_BLUE_DARK, 2);
+                    }
+                } else {
+                    let s = format_value(v, mixed, entry.force_decimal, os.setup.display_fmt);
+                    c.draw_text_right(374, y + 14, &s, CASIO_BLUE_DARK, 2);
+                }
             }
             Err(err) => c.draw_text_right(374, y + 16, err, CASIO_RED, 1),
         }
-        c.fill_rect(6, y + 38, 372, 1, GRID_LIGHT);
+        c.fill_rect(6, y + 39, 372, 1, GRID_LIGHT);
     }
 
-    // Active input line
-    let iy = SOFTKEY_Y - 34;
-    c.fill_rect(4, iy, 376, 30, CASIO_BLUE_LIGHT);
-    c.stroke_rect(4, iy, 376, 30, CASIO_BLUE);
-    let mut disp = os.run.input.buf.clone();
-    if disp.chars().count() > 24 {
-        disp = disp.chars().rev().take(24).collect::<String>().chars().rev().collect();
-    }
-    c.draw_text(10, iy + 6, &disp, BLACK, 2);
-    if (os.frame_counter / 24) % 2 == 0 {
-        let cur_chars = os.run.input.cursor.min(24) as i32;
-        c.fill_rect(10 + cur_chars * 14, iy + 5, 2, 18, CASIO_BLUE);
-    }
+    // Active 2D input line (36px tall so stacked fractions + boxes render cleanly)
+    let iy = SOFTKEY_Y - 38;
+    c.fill_rect(4, iy, 376, 36, CASIO_BLUE_LIGHT);
+    c.stroke_rect(4, iy, 376, 36, CASIO_BLUE);
+    let cur = if (os.frame_counter / 24) % 2 == 0 { Some(os.run.input.cursor) } else { None };
+    draw_math_line(c, 10, iy + 18, 362, &os.run.input.buf, cur, 2, BLACK, CASIO_BLUE);
 
     let sk = match os.run.bank {
         RunBank::Home => [SoftKey::action("JUMP"), SoftKey::folder("DEL"), SoftKey::folder("MAT"), SoftKey::folder("MATH"), SoftKey::folder("OPTN"), SoftKey::folder("VARS")],

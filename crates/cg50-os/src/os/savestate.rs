@@ -55,7 +55,11 @@ pub fn save_os(os: &Cg50Os) -> Vec<u8> {
     for &(gx, gy) in &os.graph.gsolve_pts { put_f64(&mut raw, gx); put_f64(&mut raw, gy); }
     put_str(&mut raw, &os.run.input.buf);
     raw.extend_from_slice(&(os.run.history.len().min(32) as u32).to_le_bytes());
-    for h in os.run.history.iter().rev().take(32).rev() { put_str(&mut raw, &h.expr); raw.push(h.force_decimal as u8); }
+    for h in os.run.history.iter().rev().take(32).rev() {
+        put_str(&mut raw, &h.expr);
+        let flags = (h.force_decimal as u8) | match h.mixed_override { None => 0, Some(false) => 2, Some(true) => 4 };
+        raw.push(flags);
+    }
     let comp = compress_to_vec_zlib(&raw, 6);
     let mut h = Hasher::new(); h.update(&comp);
     let mut out = Vec::with_capacity(12 + comp.len());
@@ -111,9 +115,11 @@ pub fn load_os(os: &mut Cg50Os, data: &[u8]) -> Result<(), &'static str> {
         os.run.history.clear();
         for _ in 0..count {
             let expr = get_str(&raw, &mut p).ok_or("Truncated")?;
-            let fd = *raw.get(p).ok_or("Truncated")? != 0; p += 1;
+            let flags = *raw.get(p).ok_or("Truncated")?; p += 1;
+            let fd = (flags & 1) != 0;
+            let mixed_override = match (flags >> 1) & 3 { 1 => Some(false), 2 => Some(true), _ => None };
             let res = crate::math::eval_expr(&expr, &mut os.ctx).map_err(|e| e.to_string());
-            os.run.history.push(super::state::HistoryEntry { expr, result: res, force_decimal: fd });
+            os.run.history.push(super::state::HistoryEntry { expr, result: res, force_decimal: fd, mixed_override });
         }
     }
     os.dirty = true;

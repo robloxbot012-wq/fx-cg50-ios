@@ -18,11 +18,13 @@ fn casio_menu_run_matrix_setup_graph_gsolve_and_savestate() {
     tap(&mut os, KeyId::Key1);
     assert_eq!(os.mode, ScreenMode::App(AppId::RunMatrix));
 
-    // Type 1 ⌟ 3 + 1 ⌟ 6 EXE -> exact fraction 1/2, toggle S<->D
-    for k in [KeyId::Key1, KeyId::Frac, KeyId::Key3, KeyId::Add, KeyId::Key1, KeyId::Frac, KeyId::Key6, KeyId::Exe] {
+    // Type 1/3 [Right] + 1/6 EXE -> exact stacked fraction 1/2, toggle S<->D
+    for k in [KeyId::Key1, KeyId::Frac, KeyId::Key3, KeyId::Right, KeyId::Add, KeyId::Key1, KeyId::Frac, KeyId::Key6, KeyId::Exe] {
         tap(&mut os, k);
     }
     assert_eq!(os.run.history.len(), 1);
+    assert_eq!(os.run.history[0].expr, "⟦1⟨3⟧+⟦1⟨6⟧");
+    assert_eq!(os.run.history[0].result, Ok(cg50_os::math::Value::Exact(cg50_os::math::Rational::new(1, 2).unwrap())));
     assert!(!os.run.history[0].force_decimal);
     tap(&mut os, KeyId::Sd);
     assert!(os.run.history[0].force_decimal);
