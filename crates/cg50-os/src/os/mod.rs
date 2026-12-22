@@ -99,16 +99,16 @@ impl Cg50Os {
             ScreenMode::App(app) => match app {
                 AppId::RunMatrix => apps::run_matrix::handle_run_key(self, key, shift, alpha),
                 AppId::Statistics => apps::statistics::handle_stats_key(self, key, shift, alpha),
-                AppId::EActivity => apps::extras_c::handle_eact_key(self, key, shift, alpha),
+                AppId::EActivity => apps::eactivity::handle_eact_key(self, key, shift, alpha),
                 AppId::Spreadsheet => apps::extras_a::handle_sheet_key(self, key, shift, alpha),
                 AppId::Graph => apps::graph::handle_graph_key(self, key, shift, alpha),
-                AppId::DynaGraph => apps::extras_b::handle_dyna_key(self, key, shift, alpha),
+                AppId::DynaGraph => apps::dyna_graph::handle_dyna_key(self, key, shift, alpha),
                 AppId::Table => apps::table::handle_table_key(self, key, shift, alpha),
-                AppId::Recursion => apps::extras_b::handle_rec_key(self, key, shift, alpha),
+                AppId::Recursion => apps::recursion::handle_rec_key(self, key, shift, alpha),
                 AppId::ConicGraphs => apps::conic::handle_conic_key(self, key, shift, alpha),
                 AppId::Equation => apps::equation::handle_eq_key(self, key, shift, alpha),
-                AppId::Program => apps::extras_c::handle_prog_key(self, key, shift, alpha),
-                AppId::System => apps::extras_c::handle_sys_key(self, key),
+                AppId::Program => apps::program::handle_prog_key(self, key, shift, alpha),
+                AppId::System => apps::system::handle_sys_key(self, key),
             },
         }
     }
@@ -169,16 +169,16 @@ impl Cg50Os {
             ScreenMode::App(app) => match app {
                 AppId::RunMatrix => apps::run_matrix::render_run_matrix(self, &mut c),
                 AppId::Statistics => apps::statistics::render_stats(self, &mut c),
-                AppId::EActivity => apps::extras_c::render_eact(self, &mut c),
+                AppId::EActivity => apps::eactivity::render_eact(self, &mut c),
                 AppId::Spreadsheet => apps::extras_a::render_sheet(self, &mut c),
                 AppId::Graph => apps::graph_plot::render_graph(self, &mut c),
-                AppId::DynaGraph => apps::extras_b::render_dyna(self, &mut c),
+                AppId::DynaGraph => apps::dyna_graph::render_dyna(self, &mut c),
                 AppId::Table => apps::table::render_table(self, &mut c),
-                AppId::Recursion => apps::extras_b::render_rec(self, &mut c),
+                AppId::Recursion => apps::recursion::render_rec(self, &mut c),
                 AppId::ConicGraphs => apps::conic::render_conic(self, &mut c),
                 AppId::Equation => apps::equation::render_equation(self, &mut c),
-                AppId::Program => apps::extras_c::render_prog(self, &mut c),
-                AppId::System => apps::extras_c::render_sys(self, &mut c),
+                AppId::Program => apps::program::render_prog(self, &mut c),
+                AppId::System => apps::system::render_sys(self, &mut c),
             },
         }
         self.canvas = c;

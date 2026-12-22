@@ -1,12 +1,15 @@
 pub mod conic;
+pub mod dyna_graph;
+pub mod eactivity;
 pub mod equation;
 pub mod equation_render;
 pub mod extras_a;
-pub mod extras_b;
-pub mod extras_c;
 pub mod graph;
 pub mod graph_plot;
 pub mod menu_setup;
+pub mod program;
+pub mod recursion;
 pub mod run_matrix;
 pub mod statistics;
+pub mod system;
 pub mod table;
