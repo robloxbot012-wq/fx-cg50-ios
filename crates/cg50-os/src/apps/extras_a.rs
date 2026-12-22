@@ -61,20 +61,28 @@ pub fn handle_sheet_key(os: &mut Cg50Os, key: KeyId, shift: bool, alpha: bool) {
 
 pub fn render_sheet(os: &Cg50Os, c: &mut Canvas) {
     c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
-    c.fill_rect(0, BODY_Y, 384, 18, CASIO_BLUE_LIGHT);
-    for col in 0..4 { c.draw_text(44 + (col as i32) * 88, BODY_Y + 5, &format!("{}", (b'A' + col as u8) as char), CASIO_BLUE_DARK, 1); }
+    c.fill_rect(0, BODY_Y, 384, 19, ROW_ALT);
+    c.fill_rect(0, BODY_Y + 19, 384, 1, SOFTKEY_BORDER);
+    for col in 0..4 {
+        let x = 28 + (col as i32) * 89;
+        c.fill_rect(x - 1, BODY_Y, 1, BODY_H - 22, GRID_LIGHT);
+        c.draw_text_centered(x + 44, BODY_Y + 6, &format!("{}", (b'A' + col as u8) as char), CASIO_BLUE_DARK, 1);
+    }
     for r in 0..6 {
         let y = BODY_Y + 20 + (r as i32) * 20;
-        c.draw_text(6, y + 5, &format!("{}", r + 1), INK_MUTED, 1);
+        c.fill_rect(0, y, 27, 19, ROW_ALT);
+        c.draw_text_centered(13, y + 6, &format!("{}", r + 1), INK_MUTED, 1);
+        c.fill_rect(0, y + 19, 384, 1, GRID_LIGHT);
         for col in 0..4 {
-            let (x, sel) = (26 + (col as i32) * 88, r == os.extras.sheet_r && col == os.extras.sheet_c);
-            c.fill_rect(x, y, 86, 18, if sel { CASIO_BLUE } else if r % 2 == 1 { ROW_ALT } else { WHITE });
+            let (x, sel) = (28 + (col as i32) * 89, r == os.extras.sheet_r && col == os.extras.sheet_c);
+            c.fill_rect(x, y, 88, 19, if sel { CASIO_BLUE_DARK } else { WHITE });
             let txt = eval_cell(os, r, col, 0).map(|v| format_f64(v, os.setup.display_fmt)).unwrap_or_else(|| os.extras.sheet_cells[r][col].clone());
-            c.draw_text_right(x + 82, y + 4, &txt, if sel { WHITE } else { BLACK }, 1);
+            c.draw_text_right(x + 84, y + 5, &txt, if sel { WHITE } else { BLACK }, 1);
         }
     }
     let bar = if os.extras.sheet_editing { format!("{}_", os.extras.sheet_edit.buf) } else { os.extras.sheet_cells[os.extras.sheet_r][os.extras.sheet_c].clone() };
-    c.fill_rect(4, SOFTKEY_Y - 22, 376, 19, ROW_ALT);
-    c.draw_text(8, SOFTKEY_Y - 17, &format!("{}{}: {}", (b'A' + os.extras.sheet_c as u8) as char, os.extras.sheet_r + 1, bar), CASIO_BLUE_DARK, 1);
+    c.fill_rect(0, SOFTKEY_Y - 22, 384, 22, ROW_ALT);
+    c.fill_rect(0, SOFTKEY_Y - 22, 384, 1, SOFTKEY_BORDER);
+    c.draw_text(8, SOFTKEY_Y - 15, &format!("{}{}: {}", (b'A' + os.extras.sheet_c as u8) as char, os.extras.sheet_r + 1, bar), BLACK, 1);
     draw_softkey_bar(c, &[SoftKey::action("EDIT"), SoftKey::action("DEL"), None, None, None, None]);
 }

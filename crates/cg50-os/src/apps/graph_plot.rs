@@ -13,32 +13,40 @@ pub fn render_graph(os: &Cg50Os, c: &mut Canvas) {
 
 fn render_func_list(os: &Cg50Os, c: &mut Canvas) {
     c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
-    c.draw_text(8, BODY_Y + 4, "Graph Func : Y=", CASIO_BLUE_DARK, 1);
+    c.fill_rect(0, BODY_Y, 384, 20, ROW_ALT);
+    c.fill_rect(0, BODY_Y + 20, 384, 1, CARD_BORDER);
+    c.draw_text(10, BODY_Y + 6, "Graph Func :Y=", BLACK, 1);
     for i in 0..6 {
-        let (y, sel) = (BODY_Y + 20 + (i as i32) * 24, i == os.graph.selected);
-        c.fill_rect(4, y, 376, 22, if sel { CASIO_BLUE_LIGHT } else if i % 2 == 1 { ROW_ALT } else { WHITE });
-        if sel { c.stroke_rect(4, y, 376, 22, CASIO_BLUE); }
-        c.fill_rect(8, y + 4, 5, 14, GRAPH_COLORS[i]);
-        c.fill_rect(36, y + 4, 14, 14, if os.graph.active[i] { GRAPH_COLORS[i] } else { WHITE });
-        c.draw_text(16, y + 6, &format!("Y{}", i + 1), GRAPH_COLORS[i], 1);
-        c.draw_text(40, y + 6, "=", if os.graph.active[i] { WHITE } else { INK_MUTED }, 1);
+        let (y, sel) = (BODY_Y + 23 + (i as i32) * 24, i == os.graph.selected);
+        c.fill_rect(6, y, 372, 22, if sel { CASIO_BLUE_LIGHT } else { WHITE });
+        c.fill_rect(6, y + 22, 372, 1, GRID_LIGHT);
+        if sel { c.stroke_rect(6, y, 372, 22, CASIO_BLUE); }
+        c.fill_rect(10, y + 10, 10, 2, GRAPH_COLORS[i]);
+        c.draw_text(24, y + 7, &format!("Y{}", i + 1), GRAPH_COLORS[i], 1);
+        c.fill_rect(42, y + 4, 14, 14, if os.graph.active[i] { GRAPH_COLORS[i] } else { WHITE });
+        c.stroke_rect(42, y + 4, 14, 14, if os.graph.active[i] { GRAPH_COLORS[i] } else { CARD_BORDER });
+        c.draw_text(46, y + 7, "=", if os.graph.active[i] { WHITE } else { INK_MUTED }, 1);
         let txt = if sel && os.graph.editing { format!("{}_", os.graph.edit.buf) } else { os.ctx.y_funcs[i].clone() };
-        c.draw_text(56, y + 6, &txt, BLACK, 1);
+        c.draw_text(62, y + 7, &txt, BLACK, 1);
     }
     draw_softkey_bar(c, &[SoftKey::action("SEL"), SoftKey::action("DEL"), SoftKey::action("V-WIN"), SoftKey::action("EDIT"), None, SoftKey::selected("DRAW")]);
 }
 
 fn render_vwin(os: &Cg50Os, c: &mut Canvas) {
     c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
-    c.draw_text(8, BODY_Y + 4, "View Window", CASIO_BLUE_DARK, 1);
+    c.fill_rect(0, BODY_Y, 384, 20, ROW_ALT);
+    c.fill_rect(0, BODY_Y + 20, 384, 1, CARD_BORDER);
+    c.draw_text(10, BODY_Y + 6, "View Window", BLACK, 1);
     let w = os.graph.vwin;
-    let rows = [("Xmin", w.xmin), ("Xmax", w.xmax), ("Xscale", w.xscale), ("Ymin", w.ymin), ("Ymax", w.ymax), ("Yscale", w.yscale)];
+    let rows = [("Xmin", w.xmin), ("Xmax", w.xmax), ("scale", w.xscale), ("Ymin", w.ymin), ("Ymax", w.ymax), ("scale", w.yscale)];
     for (i, (lbl, val)) in rows.iter().enumerate() {
-        let (y, sel) = (BODY_Y + 22 + (i as i32) * 24, i == os.graph.vwin_row);
-        c.fill_rect(6, y, 372, 22, if sel { CASIO_BLUE } else if i % 2 == 1 { ROW_ALT } else { WHITE });
-        c.draw_text(14, y + 6, lbl, if sel { WHITE } else { BLACK }, 1);
+        let (y, sel) = (BODY_Y + 24 + (i as i32) * 23, i == os.graph.vwin_row);
+        c.fill_rect(8, y, 368, 21, if sel { CASIO_BLUE_DARK } else if i % 2 == 1 { ROW_ALT } else { WHITE });
+        c.fill_rect(8, y + 21, 368, 1, GRID_LIGHT);
+        c.draw_text(16, y + 6, lbl, if sel { WHITE } else { BLACK }, 1);
         let txt = if sel && os.graph.vwin_editing { format!("{}_", os.graph.vwin_edit.buf) } else { format_f64(*val, os.setup.display_fmt) };
-        c.draw_text_right(368, y + 6, &txt, if sel { SHIFT_YELLOW } else { CASIO_BLUE_DARK }, 1);
+        c.draw_text(110, y + 6, ":", if sel { WHITE } else { INK_MUTED }, 1);
+        c.draw_text_right(368, y + 6, &txt, if sel { SHIFT_YELLOW } else { BLACK }, 1);
     }
     draw_softkey_bar(c, &[SoftKey::action("INIT"), SoftKey::action("TRIG"), SoftKey::action("STD"), None, None, SoftKey::selected("DRAW")]);
 }

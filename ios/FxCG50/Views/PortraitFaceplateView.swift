@@ -101,7 +101,10 @@ private extension PortraitFaceplateView {
         VStack(spacing: fnGap) {
             HStack(spacing: 6) {
                 Button { showOptions = true } label: {
-                    Text("CASIO").font(.system(size: 11, weight: .heavy, design: .rounded)).tracking(1.4)
+                    HStack(spacing: 6) {
+                        Text("CASIO").font(.system(size: 11.5, weight: .heavy, design: .default)).tracking(1.6)
+                        Text("fx-CG50").font(.system(size: 10, weight: .bold, design: .rounded)).italic().foregroundColor(Color(red: 0.62, green: 0.78, blue: 1.0))
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Calculator Options")
@@ -111,9 +114,9 @@ private extension PortraitFaceplateView {
                     startPoint: .leading,
                     endPoint: .trailing
                 )
-                .frame(width: 24, height: 4)
+                .frame(width: 22, height: 3.5)
                 .clipShape(Capsule())
-                Text("fx-CG50").font(.system(size: 10, weight: .bold, design: .rounded)).italic().foregroundColor(Color(red: 0.50, green: 0.70, blue: 1.0))
+                Text("COLOUR").font(.system(size: 8.5, weight: .bold, design: .rounded)).tracking(0.8).foregroundColor(Color(white: 0.76))
             }
             .foregroundColor(CasioFaceplateTheme.brandInk)
             .frame(width: lcdW, height: brandH)

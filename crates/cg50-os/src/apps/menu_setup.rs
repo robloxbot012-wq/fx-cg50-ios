@@ -59,9 +59,10 @@ pub fn render_setup(os: &Cg50Os, c: &mut Canvas) {
     ];
     for (i, (k, v)) in rows.iter().enumerate() {
         let (y, sel) = (BODY_Y + 4 + (i as i32) * 20, i == os.setup_row);
-        c.fill_rect(4, y, 376, 18, if sel { CASIO_BLUE } else if i % 2 == 1 { ROW_ALT } else { WHITE });
-        c.draw_text(12, y + 4, k, if sel { WHITE } else { BLACK }, 1);
-        c.draw_text_right(370, y + 4, v, if sel { SHIFT_YELLOW } else { CASIO_BLUE_DARK }, 1);
+        c.fill_rect(6, y, 372, 19, if sel { CASIO_BLUE_DARK } else if i % 2 == 1 { ROW_ALT } else { WHITE });
+        c.fill_rect(6, y + 19, 372, 1, GRID_LIGHT);
+        c.draw_text(14, y + 5, k, if sel { WHITE } else { BLACK }, 1);
+        c.draw_text(184, y + 5, &format!(":{}", v), if sel { SHIFT_YELLOW } else { CASIO_BLUE_DARK }, 1);
     }
     let sk = match os.setup_row {
         0 => [SoftKey::action("Math"), SoftKey::action("Line"), None, None, None, None],

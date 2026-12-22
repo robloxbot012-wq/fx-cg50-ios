@@ -159,7 +159,7 @@ impl Cg50Os {
         };
         draw_status_bar(&mut c, &StatusBarState {
             shift: self.shift, alpha: self.alpha, alpha_lock: self.alpha_lock,
-            math_io: self.setup.math_io, angle: self.setup.angle,
+            math_io: self.setup.math_io, mixed_frac: self.setup.mixed_frac, angle: self.setup.angle,
             display_label: self.setup.display_fmt.label(), complex: self.setup.complex, title: title.into(),
         });
         match self.mode {

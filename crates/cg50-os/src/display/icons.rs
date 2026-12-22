@@ -55,16 +55,21 @@ pub fn draw_app_icon(c: &mut Canvas, app: AppId, x: i32, y: i32, selected: bool)
     if selected {
         c.fill_vgradient(x, y, w, h, CASIO_BLUE, CASIO_BLUE_DARK);
         c.stroke_rect(x, y, w, h, BLACK);
+        c.stroke_rect(x + 1, y + 1, w - 2, h - 2, [110, 170, 255, 255]);
     } else {
         c.fill_vgradient(x, y, w, h, WHITE, ROW_ALT);
         c.stroke_rect(x, y, w, h, CARD_BORDER);
+        c.fill_rect(x + 1, y + h - 1, w - 2, 1, SOFTKEY_BORDER);
     }
-    let (ix, iy) = (x + 20, y + 5);
+    let (ix, iy) = (x + 14, y + 5);
     c.fill_rect(ix, iy, 44, 27, WHITE);
-    c.stroke_rect(ix, iy, 44, 27, if selected { CASIO_BLUE_LIGHT } else { SOFTKEY_BORDER });
+    c.stroke_rect(ix, iy, 44, 27, if selected { CASIO_BLUE_LIGHT } else { CARD_BORDER });
     let clip = ClipRect { x0: ix + 1, y0: iy + 1, x1: ix + 43, y1: iy + 26 };
     draw_art(c, app, ix, iy, clip);
-    c.fill_rect(x + 3, y + 3, 13, 13, if selected { SHIFT_YELLOW } else { CASIO_BLUE });
-    c.draw_text(x + 6, y + 5, app.shortcut(), if selected { BLACK } else { WHITE }, 1);
+    // Authentic Casio fx-CG50 upper-right shortcut badge
+    let bx = x + w - 16;
+    c.fill_rect(bx, y + 4, 12, 12, if selected { SHIFT_YELLOW } else { ROW_ALT });
+    c.stroke_rect(bx, y + 4, 12, 12, if selected { BLACK } else { CARD_BORDER });
+    c.draw_text(bx + 3, y + 6, app.shortcut(), if selected { BLACK } else { CASIO_BLUE_DARK }, 1);
     c.draw_text_centered(x + w / 2, y + 36, app.title(), if selected { WHITE } else { BLACK }, 1);
 }

@@ -58,15 +58,18 @@ pub fn handle_rec_key(os: &mut Cg50Os, key: KeyId, shift: bool, alpha: bool) {
 
 pub fn render_rec(os: &Cg50Os, c: &mut Canvas) {
     c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
+    c.fill_rect(0, BODY_Y, 384, 20, ROW_ALT);
+    c.fill_rect(0, BODY_Y + 20, 384, 1, CARD_BORDER);
     let expr = if os.extras.rec_editing { format!("{}_", os.extras.rec_expr.buf) } else { os.extras.rec_expr.buf.clone() };
-    c.draw_text(8, BODY_Y + 6, &format!("an+1 = {} (A=an, a0={})", expr, os.extras.rec_a0), CASIO_BLUE_DARK, 1);
+    c.draw_text(10, BODY_Y + 6, &format!("an+1={}  (a0={})", expr, os.extras.rec_a0), BLACK, 1);
     let mut ctx = os.ctx.clone();
     let mut a = os.extras.rec_a0;
     for n in 0..7 {
-        let y = BODY_Y + 26 + (n as i32) * 21;
-        if n % 2 == 1 { c.fill_rect(4, y, 376, 20, ROW_ALT); }
-        c.draw_text(14, y + 5, &format!("n = {}", n), BLACK, 1);
-        c.draw_text_right(368, y + 5, &format_f64(a, os.setup.display_fmt), CASIO_BLUE_DARK, 1);
+        let y = BODY_Y + 22 + (n as i32) * 20;
+        if n % 2 == 1 { c.fill_rect(4, y, 376, 19, ROW_ALT); }
+        c.fill_rect(4, y + 19, 376, 1, GRID_LIGHT);
+        c.draw_text(14, y + 5, &format!("n={}", n), INK_MUTED, 1);
+        c.draw_text_right(368, y + 5, &format_f64(a, os.setup.display_fmt), BLACK, 1);
         ctx.vars[0] = a;
         if let Ok(v) = eval_expr(&os.extras.rec_expr.buf, &mut ctx) {
             if let Ok(nv) = crate::math::ops::val_as_real(&v) { a = nv; }

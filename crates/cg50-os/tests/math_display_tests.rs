@@ -6,7 +6,7 @@ fn display_renders_menu_chrome_and_icons() {
     let mut canvas = Canvas::new();
     canvas.clear(WHITE);
     draw_status_bar(&mut canvas, &StatusBarState {
-        shift: true, alpha: false, alpha_lock: false, math_io: true,
+        shift: true, alpha: false, alpha_lock: false, math_io: true, mixed_frac: false,
         angle: AngleUnit::Deg, display_label: "Norm1".into(), complex: false, title: "Main Menu".into(),
     });
     for (i, app) in AppId::ALL.iter().enumerate() {

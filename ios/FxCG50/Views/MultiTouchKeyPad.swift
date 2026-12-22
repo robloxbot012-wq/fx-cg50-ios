@@ -2,13 +2,13 @@ import SwiftUI
 import UIKit
 
 enum CasioFaceplateTheme {
-    static let chassis = Color(red: 0x18 / 255.0, green: 0x1A / 255.0, blue: 0x1F / 255.0)
-    static let panel = Color(red: 0x20 / 255.0, green: 0x23 / 255.0, blue: 0x2A / 255.0)
-    static let bezel = Color(red: 0x0E / 255.0, green: 0x10 / 255.0, blue: 0x14 / 255.0)
-    static let bezelStroke = Color(red: 0x2E / 255.0, green: 0x33 / 255.0, blue: 0x40 / 255.0)
-    static let dpadDish = Color(red: 0x13 / 255.0, green: 0x15 / 255.0, blue: 0x1B / 255.0)
-    static let dpadHub = Color(red: 0x1F / 255.0, green: 0x23 / 255.0, blue: 0x2C / 255.0)
-    static let brandInk = Color(red: 0xA8 / 255.0, green: 0xB0 / 255.0, blue: 0xBF / 255.0)
+    static let chassis = Color(red: 0x16 / 255.0, green: 0x18 / 255.0, blue: 0x1D / 255.0)
+    static let panel = Color(red: 0x1F / 255.0, green: 0x22 / 255.0, blue: 0x29 / 255.0)
+    static let bezel = Color(red: 0x09 / 255.0, green: 0x0B / 255.0, blue: 0x0E / 255.0)
+    static let bezelStroke = Color(red: 0x35 / 255.0, green: 0x3B / 255.0, blue: 0x48 / 255.0)
+    static let dpadDish = Color(red: 0x11 / 255.0, green: 0x13 / 255.0, blue: 0x18 / 255.0)
+    static let dpadHub = Color(red: 0x24 / 255.0, green: 0x28 / 255.0, blue: 0x32 / 255.0)
+    static let brandInk = Color(red: 0xDC / 255.0, green: 0xE2 / 255.0, blue: 0xEC / 255.0)
 }
 
 extension KeypadSpec {
@@ -94,6 +94,7 @@ struct MultiTouchKeyPad: UIViewRepresentable {
 }
 
 private struct KeycapPalette {
+    let topFill: UIColor
     let fill: UIColor
     let pressedFill: UIColor
     let border: UIColor
@@ -101,8 +102,8 @@ private struct KeycapPalette {
     let topSheen: UIColor
     let ink: UIColor
 
-    static let shiftLegendInk = rgb(0xF2C94C)
-    static let alphaLegendInk = rgb(0xF26D6D)
+    static let shiftLegendInk = rgb(0xF5C230)
+    static let alphaLegendInk = rgb(0xE85A5A)
 
     private static func rgb(_ hex: UInt32) -> UIColor {
         UIColor(
@@ -116,23 +117,24 @@ private struct KeycapPalette {
     static func forStyle(_ style: String) -> KeycapPalette {
         switch style {
         case "shift":
-            return KeycapPalette(fill: rgb(0xE5B400), pressedFill: rgb(0xC49900), border: rgb(0xA88200), pressedBorder: rgb(0xFADC64), topSheen: UIColor(white: 1, alpha: 0.28), ink: rgb(0x111318))
+            return KeycapPalette(topFill: rgb(0xF4C52E), fill: rgb(0xDCA308), pressedFill: rgb(0xBA8804), border: rgb(0x8C6600), pressedBorder: rgb(0xFDE078), topSheen: UIColor(white: 1, alpha: 0.36), ink: rgb(0x14161B))
         case "alpha":
-            return KeycapPalette(fill: rgb(0xC93838), pressedFill: rgb(0xA62A2A), border: rgb(0x8D2222), pressedBorder: rgb(0xEA6B6B), topSheen: UIColor(white: 1, alpha: 0.20), ink: rgb(0xF5F7FA))
-        case "menu", "exe":
-            return KeycapPalette(fill: rgb(0x1D5FCC), pressedFill: rgb(0x164AA3), border: rgb(0x134291), pressedBorder: rgb(0x5592F2), topSheen: UIColor(white: 1, alpha: 0.22), ink: rgb(0xF5F7FA))
-        case "num":
-            return KeycapPalette(fill: rgb(0xEAECEF), pressedFill: rgb(0xCBD0D8), border: rgb(0xB2B8C4), pressedBorder: .white, topSheen: UIColor(white: 1, alpha: 0.65), ink: rgb(0x111318))
-        case "del", "ac":
-            return KeycapPalette(fill: rgb(0x3D4556), pressedFill: rgb(0x4E586D), border: rgb(0x262C38), pressedBorder: rgb(0x76839C), topSheen: UIColor(white: 1, alpha: 0.16), ink: rgb(0xF5F7FA))
+            return KeycapPalette(topFill: rgb(0xDC4648), fill: rgb(0xBE2A2E), pressedFill: rgb(0x9A1F22), border: rgb(0x78181A), pressedBorder: rgb(0xF07878), topSheen: UIColor(white: 1, alpha: 0.24), ink: rgb(0xF8FAFC))
+        case "ac":
+            // Authentic Casio fx-CG50 blue AC/ON key
+            return KeycapPalette(topFill: rgb(0x2F74E0), fill: rgb(0x1953B8), pressedFill: rgb(0x133F8E), border: rgb(0x0E2F6B), pressedBorder: rgb(0x6BA4FA), topSheen: UIColor(white: 1, alpha: 0.28), ink: rgb(0xFFFFFF))
+        case "num", "op", "exe":
+            // Authentic Casio fx-CG50 light pearl-grey numeric, operator, and EXE keys
+            return KeycapPalette(topFill: rgb(0xF5F7FA), fill: rgb(0xDFE3EA), pressedFill: rgb(0xC2C8D4), border: rgb(0x9DA5B4), pressedBorder: .white, topSheen: UIColor(white: 1, alpha: 0.80), ink: rgb(0x14171F))
         case "fn":
-            return KeycapPalette(fill: rgb(0x252A34), pressedFill: rgb(0x3A4150), border: rgb(0x14171E), pressedBorder: rgb(0x626D82), topSheen: UIColor(white: 1, alpha: 0.12), ink: rgb(0xF5F7FA))
+            // Authentic Casio fx-CG50 metallic graphite F1-F6 keys
+            return KeycapPalette(topFill: rgb(0x474E5D), fill: rgb(0x2E333E), pressedFill: rgb(0x454C5C), border: rgb(0x171A22), pressedBorder: rgb(0x7A8499), topSheen: UIColor(white: 1, alpha: 0.22), ink: rgb(0xF4F6FA))
+        case "del", "menu", "ctrl":
+            return KeycapPalette(topFill: rgb(0x3F4655), fill: rgb(0x2A2F3A), pressedFill: rgb(0x41495A), border: rgb(0x161921), pressedBorder: rgb(0x707B92), topSheen: UIColor(white: 1, alpha: 0.18), ink: rgb(0xF5F7FA))
         case "dpad":
-            return KeycapPalette(fill: rgb(0x2D323E), pressedFill: rgb(0x444C5E), border: rgb(0x181B23), pressedBorder: rgb(0x707B92), topSheen: UIColor(white: 1, alpha: 0.15), ink: rgb(0xF5F7FA))
-        case "op":
-            return KeycapPalette(fill: rgb(0x303542), pressedFill: rgb(0x454D5E), border: rgb(0x1B1E27), pressedBorder: rgb(0x6B768C), topSheen: UIColor(white: 1, alpha: 0.14), ink: rgb(0xF5F7FA))
+            return KeycapPalette(topFill: rgb(0x383E4C), fill: rgb(0x252A34), pressedFill: rgb(0x41485A), border: rgb(0x151820), pressedBorder: rgb(0x7A859C), topSheen: UIColor(white: 1, alpha: 0.16), ink: rgb(0xE8EDF5))
         default:
-            return KeycapPalette(fill: rgb(0x2B303A), pressedFill: rgb(0x404756), border: rgb(0x181B22), pressedBorder: rgb(0x667186), topSheen: UIColor(white: 1, alpha: 0.13), ink: rgb(0xF5F7FA))
+            return KeycapPalette(topFill: rgb(0x363B48), fill: rgb(0x232731), pressedFill: rgb(0x394050), border: rgb(0x14171E), pressedBorder: rgb(0x687388), topSheen: UIColor(white: 1, alpha: 0.16), ink: rgb(0xF5F7FA))
         }
     }
 }
@@ -148,6 +150,7 @@ final class TouchDownKeyView: UIView {
     private let alphaLabel = UILabel()
     private let keyShadowView = UIView()
     private let keycapView = UIView()
+    private let keyGradient = CAGradientLayer()
     private let topSheenView = UIView()
     private let mainLabel = UILabel()
 
@@ -203,6 +206,9 @@ final class TouchDownKeyView: UIView {
         keycapView.layer.borderWidth = 1
         keycapView.clipsToBounds = true
         keycapView.isUserInteractionEnabled = false
+        keyGradient.startPoint = CGPoint(x: 0.5, y: 0.0)
+        keyGradient.endPoint = CGPoint(x: 0.5, y: 1.0)
+        keycapView.layer.insertSublayer(keyGradient, at: 0)
         addSubview(keycapView)
         topSheenView.isUserInteractionEnabled = false
         keycapView.addSubview(topSheenView)
@@ -227,6 +233,9 @@ final class TouchDownKeyView: UIView {
         mainLabel.text = key.label
         mainLabel.textColor = palette.ink
         keycapView.backgroundColor = isKeyPressed ? palette.pressedFill : palette.fill
+        keyGradient.colors = isKeyPressed
+            ? [palette.pressedFill.cgColor, palette.pressedFill.cgColor]
+            : [palette.topFill.cgColor, palette.fill.cgColor]
         keycapView.layer.borderColor = (isKeyPressed ? palette.pressedBorder : palette.border).cgColor
         topSheenView.backgroundColor = palette.topSheen
         accessibilityLabel = key.name
@@ -283,6 +292,10 @@ final class TouchDownKeyView: UIView {
         keycapView.bounds = CGRect(origin: .zero, size: capRect.size)
         keycapView.center = CGPoint(x: capRect.midX, y: capRect.midY)
         keycapView.layer.cornerRadius = cornerRadius
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        keyGradient.frame = keycapView.bounds
+        CATransaction.commit()
         topSheenView.frame = CGRect(x: 1, y: 0.5, width: max(0, capRect.width - 2), height: 1.5)
         topSheenView.isHidden = key.style == "dpad"
 
@@ -315,6 +328,9 @@ final class TouchDownKeyView: UIView {
             options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]
         ) {
             self.keycapView.backgroundColor = pressed ? palette.pressedFill : palette.fill
+            self.keyGradient.colors = pressed
+                ? [palette.pressedFill.cgColor, palette.pressedFill.cgColor]
+                : [palette.topFill.cgColor, palette.fill.cgColor]
             self.keycapView.layer.borderColor = (pressed ? palette.pressedBorder : palette.border).cgColor
             self.keycapView.transform = pressed
                 ? CGAffineTransform(translationX: 0, y: shadowDrop).scaledBy(x: 0.96, y: 0.95)

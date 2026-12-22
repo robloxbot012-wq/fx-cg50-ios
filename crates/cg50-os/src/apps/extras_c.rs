@@ -25,11 +25,15 @@ pub fn handle_eact_key(os: &mut Cg50Os, key: KeyId, shift: bool, alpha: bool) {
 
 pub fn render_eact(os: &Cg50Os, c: &mut Canvas) {
     c.fill_rect(0, BODY_Y, 384, BODY_H, WHITE);
-    c.draw_text(8, BODY_Y + 6, "eActivity Workbook", CASIO_BLUE_DARK, 1);
+    c.fill_rect(0, BODY_Y, 384, 20, ROW_ALT);
+    c.fill_rect(0, BODY_Y + 20, 384, 1, CARD_BORDER);
+    c.draw_text(10, BODY_Y + 6, "eActivity", BLACK, 1);
     let mut tmp = os.ctx.clone();
     for (i, line) in os.extras.eact_lines.iter().take(5).enumerate() {
-        let (y, sel) = (BODY_Y + 26 + (i as i32) * 28, i == os.extras.eact_row);
-        c.fill_rect(6, y, 372, 24, if sel { CASIO_BLUE_LIGHT } else { ROW_ALT });
+        let (y, sel) = (BODY_Y + 24 + (i as i32) * 27, i == os.extras.eact_row);
+        c.fill_rect(6, y, 372, 24, if sel { CASIO_BLUE_LIGHT } else { WHITE });
+        c.fill_rect(6, y + 24, 372, 1, GRID_LIGHT);
+        if sel { c.stroke_rect(6, y, 372, 24, CASIO_BLUE); }
         let txt = if sel && os.extras.eact_editing { format!("{}_", os.extras.eact_edit.buf) } else { line.clone() };
         c.draw_text(12, y + 7, &txt, BLACK, 1);
         let res = eval_expr(line, &mut tmp).map(|v| format_value(&v, os.setup.mixed_frac, false, os.setup.display_fmt)).unwrap_or_else(|e| e.into());
