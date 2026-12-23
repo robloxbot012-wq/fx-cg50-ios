@@ -54,8 +54,11 @@ async function init() {
   const layout = await (await fetch('./keypad-layout.json')).json();
   const canvasEl = document.getElementById('cg50-lcd');
   canvasCtx = canvasEl.getContext('2d');
-  faceplate = new Faceplate(layout, document.getElementById('stage'), handleKeyChange);
+  faceplate = new Faceplate(layout, document.getElementById('stage'), handleKeyChange, () => {
+    audioHaptics.triggerHaptic();
+  });
 
+  let lcdTouchHit = false;
   canvasEl.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     const rect = canvasEl.getBoundingClientRect();
@@ -63,11 +66,19 @@ async function init() {
     const x = Math.max(0, Math.min(383, Math.floor(((e.clientX - rect.left) / rect.width) * 384)));
     const y = Math.max(0, Math.min(215, Math.floor(((e.clientY - rect.top) / rect.height) * 216)));
     if (wasmBridge.touchScreen(x, y) === 1) {
+      lcdTouchHit = true;
       audioHaptics.unlock();
       audioHaptics.playClick();
+      audioHaptics.triggerVibrate();
       isDirty = true;
     }
   });
+  canvasEl.addEventListener('touchend', () => {
+    if (lcdTouchHit) {
+      lcdTouchHit = false;
+      audioHaptics.triggerHaptic();
+    }
+  }, { passive: true });
 
   await restoreState();
 
@@ -108,6 +119,15 @@ async function init() {
     e.target.textContent = next ? 'Key Click Sound: On' : 'Key Click Sound: Off';
     e.target.setAttribute('aria-pressed', String(next));
     storage.put('meta', { key: 'soundEnabled', value: next });
+  });
+
+  document.getElementById('btn-haptics').addEventListener('click', (e) => {
+    const next = !audioHaptics.hapticsEnabled;
+    audioHaptics.setHapticsEnabled(next);
+    if (next) audioHaptics.triggerHaptic();
+    e.target.textContent = next ? 'Haptic Feedback: On' : 'Haptic Feedback: Off';
+    e.target.setAttribute('aria-pressed', String(next));
+    storage.put('meta', { key: 'hapticsEnabled', value: next });
   });
 
   document.getElementById('rom-close').addEventListener('click', () => {
@@ -174,6 +194,16 @@ async function restoreState() {
     btn.setAttribute('aria-pressed', String(soundEnabled.value));
   }
 
+  const hapticsEnabled = await storage.get('meta', 'hapticsEnabled');
+  if (hapticsEnabled) {
+    audioHaptics.setHapticsEnabled(hapticsEnabled.value);
+    const btn = document.getElementById('btn-haptics');
+    btn.textContent = hapticsEnabled.value ? 'Haptic Feedback: On' : 'Haptic Feedback: Off';
+    btn.setAttribute('aria-pressed', String(hapticsEnabled.value));
+  } else {
+    audioHaptics.initHaptics();
+  }
+
   const lastRom = await storage.get('meta', 'lastRomSha256');
   if (lastRom && lastRom.value === 'selftest') {
     await bootSelfTest();
@@ -193,6 +223,7 @@ function handleKeyChange(keyId, pressed) {
   if (pressed) {
     audioHaptics.unlock();
     audioHaptics.playClick();
+    audioHaptics.triggerVibrate();
   }
   isDirty = true;
 }

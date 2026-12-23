@@ -44,6 +44,7 @@
         <button id="btn-rom" class="row-btn primary sheet-full" type="button">ROM Manager (fx-CG50 OS)</button>
         <button id="btn-states" class="row-btn sheet-full" type="button">Save States</button>
         <button id="btn-sound" class="row-btn sheet-full" type="button" aria-pressed="true">Key Click Sound: On</button>
+        <button id="btn-haptics" class="row-btn sheet-full" type="button" aria-pressed="true">Haptic Feedback: On</button>
         <button id="btn-reset" class="row-btn danger sheet-full" type="button">Reset Calculator</button>
       </div>
     </dialog>
@@ -71,6 +72,10 @@
       <div id="states-error" class="sheet-error" role="alert" hidden></div>
       <div id="states-list" class="sheet-list"></div>
     </dialog>
+  </div>
+  <div id="haptic-bridge" aria-hidden="true">
+    <input type="checkbox" id="haptic-switch" switch tabindex="-1">
+    <label for="haptic-switch" id="haptic-label"></label>
   </div>
   <script type="module" src="./src/main.js"></script>
 </body>

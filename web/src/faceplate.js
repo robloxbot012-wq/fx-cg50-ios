@@ -1,8 +1,9 @@
 export class Faceplate {
-  constructor(layout, stageEl, onKeyChange) {
+  constructor(layout, stageEl, onKeyChange, onHaptic = null) {
     this.layout = layout;
     this.stageEl = stageEl;
     this.onKeyChange = onKeyChange;
+    this.onHaptic = onHaptic;
     this.activePointers = new Map();
     this.pressedCounts = new Map();
     this.keyElements = new Map();
@@ -137,8 +138,11 @@ export class Faceplate {
   }
 
   createButton(key) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
+    // Use <label for="haptic-switch"> so direct iOS Safari/PWA taps trigger native Taptic Engine switch haptics
+    const btn = document.createElement('label');
+    btn.htmlFor = 'haptic-switch';
+    btn.setAttribute('role', 'button');
+    btn.tabIndex = 0;
     btn.className = `key key-${key.style}`;
     btn.dataset.keyId = String(key.id);
     btn.setAttribute('aria-label', key.name);
@@ -196,9 +200,8 @@ export class Faceplate {
 
   setupEvents() {
     this.stageEl.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('button.key');
+      const btn = e.target.closest('.key');
       if (!btn) return;
-      e.preventDefault();
       const keyId = Number(btn.dataset.keyId);
       this.activePointers.set(e.pointerId, keyId);
       if (btn.setPointerCapture) {
