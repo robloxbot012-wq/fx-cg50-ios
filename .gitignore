@@ -6,6 +6,8 @@ web/dist
 *.cg50s
 *.ovl
 *.png
+!ios/FxCG50/Assets.xcassets/**/*.png
+!web/assets/*.png
 *.ipa
 dist-ios/
 *.p12

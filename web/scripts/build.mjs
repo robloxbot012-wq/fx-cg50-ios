@@ -89,10 +89,16 @@ function build() {
   ensureDir(path.join(distDir, 'assets'));
   ensureDir(path.join(distDir, 'src'));
 
-  // Generate icons
-  fs.writeFileSync(path.join(distDir, 'assets', 'icon-180.png'), createPng(180, 180, [26, 26, 26]));
-  fs.writeFileSync(path.join(distDir, 'assets', 'icon-192.png'), createPng(192, 192, [26, 26, 26]));
-  fs.writeFileSync(path.join(distDir, 'assets', 'icon-512.png'), createPng(512, 512, [26, 26, 26]));
+  // Copy real calculator icons if present, fallback to solid placeholder
+  for (const size of [180, 192, 512]) {
+    const srcIcon = path.join(srcDir, 'assets', `icon-${size}.png`);
+    const dstIcon = path.join(distDir, 'assets', `icon-${size}.png`);
+    if (fs.existsSync(srcIcon)) {
+      fs.copyFileSync(srcIcon, dstIcon);
+    } else {
+      fs.writeFileSync(dstIcon, createPng(size, size, [26, 26, 26]));
+    }
+  }
 
   // Copy files
   fs.copyFileSync(path.join(srcDir, 'index.html'), path.join(distDir, 'index.html'));
