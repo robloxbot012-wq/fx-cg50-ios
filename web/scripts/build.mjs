@@ -155,6 +155,7 @@ function build() {
     .replace('__PRECACHE_URLS__', precacheUrls);
 
   fs.writeFileSync(path.join(distDir, 'sw.js'), swContent);
+  fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
   console.log(`Build complete (${files.length} assets, cache=${cacheName}).`);
 }
 
